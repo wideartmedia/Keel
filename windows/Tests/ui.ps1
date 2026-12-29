@@ -11,6 +11,8 @@ Add-Type @'
 using System; using System.Runtime.InteropServices;
 public static class Screen {
     [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr window, IntPtr canvas, uint flags);
+    [DllImport("user32.dll")] public static extern IntPtr GetDlgItem(IntPtr window, int id);
+    [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr window, uint message, IntPtr first, IntPtr second);
     [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr window, out Box box);
     public struct Box { public int Left, Top, Right, Bottom; }
 }
@@ -180,14 +182,22 @@ try {
     Press (Find $window $t['preset.social'])
     $job = PressApart $t['export.chooseFolder']
     $dialog = Dialog
-    Press (Find $dialog $t['panel.folder.button'])
-    Wait-Job $job -Timeout 20 | Out-Null
+    Find $dialog $t['panel.folder.button'] | Out-Null
+    $picker = [IntPtr]$dialog.Current.NativeWindowHandle
+    Start-Sleep -Seconds 1
+    Save $picker 'es-7-folder'
+    # Okno systemowe nie wystawia przycisku testom, więc dostaje polecenie OK. Pomija je, dopóki wczytuje zawartość.
+    for ($i = 0; $i -lt 15 -and $job.State -eq 'Running'; $i++) {
+        [Screen]::PostMessage($picker, 0x111, [IntPtr]1, [Screen]::GetDlgItem($picker, 1)) | Out-Null
+        Wait-Job $job -Timeout 2 | Out-Null
+    }
+    if ($job.State -eq 'Running') { throw 'The folder window did not close' }
     Remove-Job $job -Force
     Press (Find $window $t['export.start'])
     Start-Sleep -Seconds 2
-    Save $handle 'es-7-exporting'
+    Save $handle 'es-8-exporting'
     Find $window $t['export.reveal'] 150 | Out-Null
-    Save $handle 'es-8-exported'
+    Save $handle 'es-9-exported'
     if (-not (Test-Path $result)) { throw "No exported file: $result" }
     'Exported {0:N1} MB' -f ((Get-Item $result).Length / 1MB)
     if ((Get-Item $result).Length -lt 100KB) { throw 'The exported file is too small' }
