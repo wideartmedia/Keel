@@ -1,0 +1,296 @@
+/* Author: Sebastian Jętczak. Copyright © Sebastian Jętczak. Wszelkie prawa zastrzeżone. */
+
+/* Stages */
+"stage.load" = "Import";
+"stage.stabilize" = "Stabilizacja";
+"stage.compare" = "Porównaj";
+"stage.export" = "Eksport";
+"next.stabilize" = "Dalej: Stabilizacja";
+"next.compare" = "Dalej: Porównaj";
+"next.export" = "Dalej: Eksport";
+"language" = "Język";
+"diagnostics.show" = "Diagnostyka / Zaawansowane";
+"diagnostics.hide" = "Ukryj diagnostykę";
+
+/* Queue */
+"queue.title" = "Nagrania";
+"queue.add" = "Dodaj";
+"queue.remove" = "Usuń z kolejki";
+"queue.choose" = "Zaznacz do eksportu";
+"state.waiting" = "Czeka na analizę";
+"state.analyzing" = "Analiza";
+"state.ready" = "Gotowy";
+"state.failed" = "Nie udało się otworzyć";
+"state.exportWaiting" = "Czeka na eksport";
+"state.exporting" = "Eksport";
+"state.exported" = "Wyeksportowany";
+"state.exportFailed" = "Eksport nieudany";
+"state.exportCancelled" = "Eksport anulowany";
+"header.reading" = "Odczyt nagłówka";
+"header.unreadable" = "Plik nieczytelny";
+"header.noTelemetry" = "Bez telemetrii DJI";
+"gyro.none" = "bez żyroskopu";
+"gyro.unused" = "tylko obraz";
+"gyro.old" = "stary żyroskop";
+"gyro.new" = "nowy żyroskop";
+"gyro.unknown" = "żyroskop nierozpoznany";
+"camera.unknown" = "Nieznany model";
+
+/* Import */
+"drop.title" = "Upuść tu nagrania z DJI O4";
+"drop.text" = "Jeden albo wiele oryginalnych plików MP4 lub MOV z O4 Lite i O4 Pro. Nagrania zostają na tym komputerze.";
+"drop.button" = "Wybierz pliki";
+"panel.open.message" = "Wybierz jedno albo wiele nagrań DJI O4";
+"panel.open.button" = "Dodaj";
+"fact.clip" = "Nagranie";
+"fact.image" = "Obraz";
+"fact.length" = "Długość";
+"fact.lens" = "Obiektyw";
+"fact.gyro" = "Żyroskop";
+"fact.detected" = "Rozpoznanie";
+"fact.gyro.skipped" = "pominięty, ruch zmierzony z obrazu";
+"fact.gyro.old" = "stary";
+"fact.gyro.new" = "nowy";
+"fact.gyro.unknown" = "wersja nierozpoznana";
+"fact.gyro.repaired" = "{0}, odczyty naprawione";
+"fact.gyro.healthy" = "{0}, odczyty prawidłowe";
+"origin.file" = "z pliku";
+"origin.specification" = "wyliczony z kąta widzenia";
+"origin.image" = "dopasowany z obrazu";
+
+/* Preview */
+"preview.waiting" = "Klip czeka na analizę";
+"preview.failed" = "Nie udało się otworzyć nagrania";
+"preview.retry" = "Spróbuj ponownie";
+"analysis.telemetry" = "Odczyt telemetrii";
+"analysis.sync" = "Synchronizacja żyroskopu z obrazem";
+"analysis.repair" = "Naprawa odczytów żyroskopu";
+"analysis.vision" = "Pomiar ruchu z obrazu";
+"label.before" = "PRZED";
+"label.after" = "PO";
+"quick.show" = "Szybka regulacja";
+"quick.hide" = "Schowaj";
+"progress" = "Postęp";
+"transport.play" = "Odtwórz";
+"transport.pause" = "Pauza";
+"transport.position" = "Pozycja";
+"transport.in" = "Początek powtarzanego zakresu (I)";
+"transport.out" = "Koniec powtarzanego zakresu (O)";
+"transport.clear" = "Usuń zakres";
+"transport.clear.hint" = "Odtwarzanie całego klipu (X)";
+"transport.fit" = "Dopasuj";
+"transport.zoom.hint" = "Podgląd piksel w piksel (Z)";
+
+/* Stabilization */
+"pending" = "Ustawienia pojawią się po analizie wybranego nagrania.";
+"degree.off" = "Wył. (Oryginał)";
+"degree.light" = "Lekka";
+"degree.standard" = "Standard";
+"degree.strongest" = "Maksymalna";
+"intensity" = "Intensywność";
+"off" = "Wył.";
+"lens.enabled" = "Korekcja obiektywu";
+"lens.strength" = "Prostowanie obrazu";
+"lens.profile" = "Profil obiektywu";
+"lens.automatic" = "Automatycznie: {0}";
+"lens.manual" = "ręcznie";
+"horizon" = "Blokada horyzontu";
+"zoom.limit" = "Największy zoom";
+"zoom.auto" = "Auto";
+"zoom.used" = "Dodatkowy zoom: średnio {0}, najwięcej {1}";
+"applyToAll" = "Zastosuj do wszystkich";
+
+/* Compare */
+"compare.split" = "Podział";
+"compare.sideBySide" = "Obok siebie";
+"compare.toggle" = "Przełączanie";
+"compare.crop" = "Kadr";
+"compare.split.hint" = "Przeciągnij linię na obrazie.";
+"compare.sideBySide.hint" = "Ta sama klatka przed stabilizacją i po niej.";
+"compare.toggle.hint" = "Przytrzymaj obraz, żeby zobaczyć oryginał, albo przełącz klawiszem B.";
+"compare.crop.hint" = "Jasny obszar oryginału trafia do wyniku.";
+"compare.showResult" = "Pokaż wynik";
+"compare.showOriginal" = "Pokaż oryginał";
+"compare.change" = "Zmień ustawienia";
+
+/* Export */
+"export.files" = "Pliki";
+"export.quality" = "Jakość";
+"export.folder" = "Folder";
+"scope.active" = "Bieżący";
+"scope.chosen" = "Zaznaczone ({0})";
+"scope.all" = "Cała kolejka ({0})";
+"preset.original" = "Zachowaj oryginał";
+"preset.editing" = "Montaż";
+"preset.social" = "Podgląd / Social";
+"preset.original.text" = "HEVC, pełna rozdzielczość i głębia koloru źródła.";
+"preset.editing.text" = "ProRes 422 HQ, pełna rozdzielczość, duże pliki.";
+"preset.social.text" = "H.264, szerokość do 1920 px, małe pliki.";
+"export.chooseFolder" = "Wybierz folder";
+"export.keepLocation" = "Zachowaj położenie GPS";
+"export.comparison" = "Klip PRZED/PO";
+"export.comparison.hint" = "Film z obrazem przed i po obok siebie: zakres In/Out albo 10 s od bieżącej klatki";
+"export.start" = "Eksportuj";
+"export.startMany" = "Eksportuj ({0})";
+"export.pause" = "Pauza";
+"export.resume" = "Wznów";
+"export.cancel" = "Anuluj";
+"export.progress" = "{0}. Razem {1}";
+"export.progressMany" = "Plik {0} z {1}: {2}. Razem {3}";
+"export.paused" = "{0}, wstrzymano";
+"export.remaining" = "{0}, do końca {1}";
+"export.saved" = "Zapisano: {0}";
+"export.savedMany" = "Zapisane pliki: {0}";
+"export.reveal" = "Pokaż w Finderze";
+"export.size" = "Razem około {0}";
+"export.failure" = "{0}: {1}";
+"panel.folder.message" = "Wybierz folder na gotowe pliki";
+"panel.folder.button" = "Wybierz";
+"activity.analysis" = "Analiza nagrania";
+"activity.export" = "Eksport wideo";
+
+/* Diagnostics */
+"chart.title" = "Żyroskop: surowy i naprawiony";
+"chart.raw" = "Surowy";
+"chart.repaired" = "Naprawiony";
+"chart.whole" = "Cały";
+"chart.empty" = "Wykres i raport pojawią się po otwarciu nagrania.";
+"axis.0" = "Przechył";
+"axis.1" = "Pochylenie";
+"axis.2" = "Odchylenie";
+"advanced.title" = "Zaawansowane";
+"advanced.response" = "Reakcja na szybkie obroty";
+"advanced.vision" = "Stabilizacja z samego obrazu";
+"advanced.vision.text" = "Pomija żyroskop i mierzy ruch wyłącznie z filmu. Klip zostanie przeanalizowany ponownie.";
+"optics.title" = "Obiektyw i odczyt matrycy";
+"optics.profile" = "Profil";
+"optics.profile.value" = "{0}, {1}";
+"optics.angle" = "Kąt po przekątnej";
+"optics.coefficients" = "Współczynniki k1...k4";
+"optics.focal" = "Ogniskowa";
+"optics.distortion" = "Dystorsja";
+"optics.readout" = "Czas odczytu matrycy";
+"optics.noReadout" = "Plik nie podaje czasu odczytu matrycy, więc korekcja rolling shutter jest wyłączona.";
+"optics.reset" = "Przywróć wartości z profilu";
+"sync.title" = "Synchronizacja";
+"sync.offset" = "Przesunięcie";
+"sync.sigma" = "Niepewność";
+"sync.typical" = "użyto wartości typowej";
+"sync.drift" = "Dryf zegara";
+"sync.time" = "Czas";
+"sync.error" = "Błąd";
+"sensor.title" = "Czujnik";
+"sensor.camera" = "Kamera";
+"sensor.noTelemetry" = "brak telemetrii";
+"sensor.version" = "Wersja żyroskopu";
+"sensor.source" = "Źródło ruchu";
+"sensor.source.both" = "żyroskop i obraz";
+"sensor.source.image" = "sam obraz";
+"sensor.pulses" = "Serie zakłóceń na minutę";
+"sensor.windows" = "Naprawione fragmenty";
+"sensor.removed" = "Usunięty fałszywy obrót";
+"sensor.rate" = "Częstotliwość próbek";
+"report.save" = "Zapisz raport";
+"report.text" = "Raport nie zawiera nazwy pliku, ścieżek, położenia GPS ani pełnych numerów seryjnych.";
+"report.failed" = "Nie udało się zapisać raportu: {0}";
+"panel.report.button" = "Zapisz";
+"files.title" = "Pliki tymczasowe";
+"files.used" = "Zajęte miejsce";
+"files.clear" = "Wyczyść pliki tymczasowe";
+"files.busy" = "Dostępne po zakończeniu eksportu.";
+"files.cleared" = "Wyczyszczono.";
+"files.text" = "Program usuwa je sam po każdym eksporcie i przy zamknięciu.";
+
+/* Report file */
+"report.camera" = "Kamera: {0}, oprogramowanie {1}";
+"report.serials" = "Moduł: {0}, jednostka: {1}";
+"report.none" = "brak";
+"report.profile" = "Profil: {0} {1}, {2}, {3}";
+"report.source" = "Źródło ruchu: {0}";
+"report.image" = "Obraz: {0} x {1}, {2}, klatki: {3}";
+"report.optics" = "Odczyt matrycy: {0} ms, ogniskowa {1} px";
+"report.gyro.faulty" = "Żyroskop: {0}, błędne odczyty, serie na minutę: {1}";
+"report.gyro.healthy" = "Żyroskop: {0}, odczyty prawidłowe, serie na minutę: {1}";
+"report.samples" = "Próbki: {0} Hz, luki: {1}, najdłuższa {2} ms";
+"report.windows" = "Naprawione fragmenty: {0}, potwierdzone obrazem: {1}, klatki zmierzone z obrazu: {2}";
+"report.removed" = "Usunięty fałszywy obrót: {0}";
+"report.sync" = "Synchronizacja: {0} ms, błąd {1} ms";
+"report.sync.typical" = "Synchronizacja: {0} ms, wartość typowa, pomiar niepewny";
+"report.drift" = "Dryf zegara: {0} ppm";
+"report.point" = "{0} s: {1} ms, błąd {2} ms";
+"report.crop" = "Przycięcie: średnio {0}, najwięcej {1}, klatki na limicie: {2}";
+
+/* Menus and dialogs */
+"menu.about" = "O programie Keel";
+"menu.hide" = "Ukryj Keel";
+"menu.hideOthers" = "Ukryj pozostałe";
+"menu.showAll" = "Pokaż wszystkie";
+"menu.quit" = "Zakończ Keel";
+"menu.file" = "Plik";
+"menu.preview" = "Podgląd";
+"menu.window" = "Okno";
+"menu.minimize" = "Zminimalizuj";
+"menu.zoom" = "Zmień rozmiar";
+"menu.close" = "Zamknij okno";
+"menu.add" = "Dodaj nagrania...";
+"menu.export" = "Eksportuj...";
+"menu.nextFrame" = "Następna klatka";
+"menu.previousFrame" = "Poprzednia klatka";
+"menu.fit" = "Dopasuj do okna";
+"menu.magnify" = "Powiększenie 100%";
+"menu.in" = "Początek zakresu (In)";
+"menu.out" = "Koniec zakresu (Out)";
+"quit.title" = "Eksport jeszcze trwa";
+"quit.text" = "Po zamknięciu programu niedokończone pliki zostaną usunięte, a gotowe zostaną.";
+"quit.continue" = "Kontynuuj eksport";
+"quit.confirm" = "Zamknij program";
+"alert.title" = "Nie udało się";
+"alert.close" = "Zamknij";
+
+/* About */
+"about.title" = "O programie";
+"about.version" = "Wersja {0}";
+"about.author" = "Autor: Sebastian Jętczak";
+"about.rights" = "Copyright © Sebastian Jętczak. Wszelkie prawa zastrzeżone.";
+"about.privacy" = "Polityka prywatności";
+"about.licenses" = "Licencje";
+"about.noLibraries" = "Program nie zawiera bibliotek zewnętrznych.";
+"about.independent" = "To niezależny program, niepowiązany z firmą DJI. Nazwy DJI i O4 służą tylko do wskazania zgodnego sprzętu.";
+
+/* Errors */
+"error.unreadable" = "Nie można odczytać pliku.";
+"error.notMP4" = "To nie jest plik MP4 ani MOV.";
+"error.wrongType" = "Keel otwiera pliki MP4 i MOV.";
+"error.noTelemetry" = "W pliku nie ma telemetrii DJI.";
+"error.damaged" = "Plik jest uszkodzony lub niepełny: {0}.";
+"error.noGPU" = "Nie znaleziono układu graficznego zgodnego z Metal.";
+"error.renderFailed" = "Układ graficzny nie przetworzył klatki.";
+"error.folderNotWritable" = "Nie można zapisywać w wybranym folderze. Wybierz inny.";
+"error.cannotReplaceSource" = "Wynik nie może zastąpić oryginalnego nagrania. Wybierz inny folder.";
+"error.noSpace" = "Za mało miejsca na dysku. Potrzeba około {0} GB.";
+"error.exportFailed" = "Eksport nie powiódł się: {0}";
+"error.other" = "{0}";
+"damage.truncated" = "plik kończy się za wcześnie";
+"damage.noHeader" = "brakuje nagłówka";
+"damage.structure" = "struktura pliku jest błędna";
+"damage.noVideo" = "brakuje ścieżki wideo";
+"damage.telemetry" = "nie da się odczytać telemetrii";
+"damage.telemetryMismatch" = "telemetria nie pasuje do obrazu";
+"damage.camera" = "parametry kamery są błędne";
+"damage.tooShort" = "jest za mało klatek";
+"damage.decoding" = "nie da się zdekodować obrazu";
+"failure.emptyRange" = "zakres jest pusty";
+"failure.start" = "koder się nie uruchomił";
+"failure.decoding" = "nie udało się zdekodować źródła";
+"failure.writing" = "nie udało się zapisać pliku";
+"failure.frame" = "koder odrzucił klatkę";
+"failure.audio" = "nie udało się zapisać dźwięku";
+
+/* Units */
+"unit.percent" = "{0}%";
+"unit.fps" = "{0} kl./⁠s";
+"unit.seconds" = "około {0} s";
+"unit.minutes" = "około {0} min";
+
+/* Privacy policy; the English text is PRIVACY_POLICY.md */
+"privacy.text" = "Program działa w całości na Twoim komputerze i nie zbiera żadnych danych.\n## Dane, które program odczytuje\n- Program czyta tylko nagranie, które sam otworzysz: obraz, dźwięk, metadane i zapis żyroskopu.\n- Zapis lotu DJI może zawierać numery seryjne kamery i nadajnika. Program używa ich tylko do rozpoznania wersji żyroskopu i nigdzie ich nie wysyła.\n## Połączenia sieciowe\n- Program nie łączy się z internetem. Nie ma w nim analityki, telemetrii, reklam, kont ani automatycznych aktualizacji.\n- Działa w piaskownicy macOS bez uprawnienia do sieci, więc połączenia blokuje także system.\n## Pliki na dysku\n- Oryginalne nagranie nie jest zmieniane, przenoszone ani usuwane.\n- W czasie eksportu niedokończony plik leży w katalogu tymczasowym programu, dostępnym tylko dla Twojego konta. Znika po zakończeniu, anulowaniu, błędzie i przy zamknięciu programu. Po awarii usuwa go następne uruchomienie.\n- Te same pliki możesz usunąć przyciskiem „Wyczyść pliki tymczasowe” w panelu Diagnostyka / Zaawansowane.\n- Program zapamiętuje wybrany język. macOS może sam zapamiętać położenie okna i ostatnio wybrany folder. Program nie zapisuje listy otwieranych nagrań.\n## Położenie GPS\n- Jeśli nagranie ma w metadanych położenie, program pomija je w gotowym pliku. Zachowa je tylko wtedy, gdy zaznaczysz tę opcję przed eksportem.\n## Raport diagnostyczny\n- Raport powstaje dopiero, gdy go zapiszesz, i zostaje w miejscu, które wskażesz.\n- Nie zawiera nazwy pliku, ścieżek, położenia ani pełnych numerów seryjnych.";

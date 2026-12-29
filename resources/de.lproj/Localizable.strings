@@ -1,0 +1,296 @@
+/* Author: Sebastian Jętczak. Copyright © Sebastian Jętczak. Alle Rechte vorbehalten. */
+
+/* Stages */
+"stage.load" = "Import";
+"stage.stabilize" = "Stabilisierung";
+"stage.compare" = "Vergleich";
+"stage.export" = "Export";
+"next.stabilize" = "Weiter: Stabilisierung";
+"next.compare" = "Weiter: Vergleich";
+"next.export" = "Weiter: Export";
+"language" = "Sprache";
+"diagnostics.show" = "Diagnose / Erweitert";
+"diagnostics.hide" = "Diagnose ausblenden";
+
+/* Queue */
+"queue.title" = "Clips";
+"queue.add" = "Hinzufügen";
+"queue.remove" = "Aus der Liste entfernen";
+"queue.choose" = "Für den Export auswählen";
+"state.waiting" = "Wartet auf Analyse";
+"state.analyzing" = "Analyse";
+"state.ready" = "Bereit";
+"state.failed" = "Nicht lesbar";
+"state.exportWaiting" = "Wartet auf Export";
+"state.exporting" = "Export";
+"state.exported" = "Exportiert";
+"state.exportFailed" = "Export fehlgeschlagen";
+"state.exportCancelled" = "Export abgebrochen";
+"header.reading" = "Header wird gelesen";
+"header.unreadable" = "Datei nicht lesbar";
+"header.noTelemetry" = "Keine DJI-Flugdaten";
+"gyro.none" = "ohne Gyro";
+"gyro.unused" = "nur Bild";
+"gyro.old" = "alter Gyro";
+"gyro.new" = "neuer Gyro";
+"gyro.unknown" = "Gyro unbekannt";
+"camera.unknown" = "Unbekanntes Modell";
+
+/* Import */
+"drop.title" = "DJI-O4-Aufnahmen hier ablegen";
+"drop.text" = "Eine oder mehrere originale MP4- oder MOV-Dateien von O4 Lite und O4 Pro. Die Aufnahmen bleiben auf diesem Computer.";
+"drop.button" = "Dateien auswählen";
+"panel.open.message" = "Eine oder mehrere DJI-O4-Aufnahmen auswählen";
+"panel.open.button" = "Hinzufügen";
+"fact.clip" = "Clip";
+"fact.image" = "Bild";
+"fact.length" = "Dauer";
+"fact.lens" = "Objektiv";
+"fact.gyro" = "Gyro";
+"fact.detected" = "Erkannt";
+"fact.gyro.skipped" = "nicht verwendet, Bewegung aus dem Bild gemessen";
+"fact.gyro.old" = "alt";
+"fact.gyro.new" = "neu";
+"fact.gyro.unknown" = "unbekannte Version";
+"fact.gyro.repaired" = "{0}, Messwerte repariert";
+"fact.gyro.healthy" = "{0}, Messwerte in Ordnung";
+"origin.file" = "aus der Datei";
+"origin.specification" = "aus dem Sichtfeld berechnet";
+"origin.image" = "an das Bild angepasst";
+
+/* Preview */
+"preview.waiting" = "Der Clip wartet auf die Analyse";
+"preview.failed" = "Der Clip konnte nicht geöffnet werden";
+"preview.retry" = "Erneut versuchen";
+"analysis.telemetry" = "Flugdaten werden gelesen";
+"analysis.sync" = "Gyro und Bild werden synchronisiert";
+"analysis.repair" = "Gyrodaten werden repariert";
+"analysis.vision" = "Bewegung wird aus dem Bild gemessen";
+"label.before" = "VORHER";
+"label.after" = "NACHHER";
+"quick.show" = "Schnellregler";
+"quick.hide" = "Ausblenden";
+"progress" = "Fortschritt";
+"transport.play" = "Wiedergabe";
+"transport.pause" = "Pause";
+"transport.position" = "Position";
+"transport.in" = "Anfang des Loop-Bereichs (I)";
+"transport.out" = "Ende des Loop-Bereichs (O)";
+"transport.clear" = "Bereich löschen";
+"transport.clear.hint" = "Ganzen Clip abspielen (X)";
+"transport.fit" = "Einpassen";
+"transport.zoom.hint" = "Pixelgenaue Vorschau (Z)";
+
+/* Stabilization */
+"pending" = "Die Einstellungen erscheinen nach der Analyse des Clips.";
+"degree.off" = "Aus (Original)";
+"degree.light" = "Leicht";
+"degree.standard" = "Standard";
+"degree.strongest" = "Maximal";
+"intensity" = "Stärke";
+"off" = "Aus";
+"lens.enabled" = "Objektivkorrektur";
+"lens.strength" = "Bild entzerren";
+"lens.profile" = "Objektivprofil";
+"lens.automatic" = "Automatisch: {0}";
+"lens.manual" = "manuell";
+"horizon" = "Horizontsperre";
+"zoom.limit" = "Zoom-Grenze";
+"zoom.auto" = "Auto";
+"zoom.used" = "Zusätzlicher Zoom: im Mittel {0}, max. {1}";
+"applyToAll" = "Auf alle Clips anwenden";
+
+/* Compare */
+"compare.split" = "Geteilt";
+"compare.sideBySide" = "Nebeneinander";
+"compare.toggle" = "Umschalten";
+"compare.crop" = "Bildausschnitt";
+"compare.split.hint" = "Ziehe die Linie über das Bild.";
+"compare.sideBySide.hint" = "Dasselbe Bild vor und nach der Stabilisierung.";
+"compare.toggle.hint" = "Halte das Bild gedrückt, um das Original zu sehen, oder wechsle mit B.";
+"compare.crop.hint" = "Der helle Bereich des Originals landet im Ergebnis.";
+"compare.showResult" = "Ergebnis zeigen";
+"compare.showOriginal" = "Original zeigen";
+"compare.change" = "Einstellungen ändern";
+
+/* Export */
+"export.files" = "Dateien";
+"export.quality" = "Qualität";
+"export.folder" = "Ordner";
+"scope.active" = "Aktueller";
+"scope.chosen" = "Ausgewählte ({0})";
+"scope.all" = "Alle ({0})";
+"preset.original" = "Wie Original";
+"preset.editing" = "Schnitt";
+"preset.social" = "Vorschau / Social";
+"preset.original.text" = "HEVC, volle Auflösung und Farbtiefe der Quelle.";
+"preset.editing.text" = "ProRes 422 HQ, volle Auflösung, große Dateien.";
+"preset.social.text" = "H.264, bis 1920 px Breite, kleine Dateien.";
+"export.chooseFolder" = "Ordner wählen";
+"export.keepLocation" = "GPS-Position behalten";
+"export.comparison" = "VORHER/NACHHER-Clip";
+"export.comparison.hint" = "Video mit beiden Bildern nebeneinander: In/Out-Bereich oder 10 s ab dem aktuellen Bild";
+"export.start" = "Exportieren";
+"export.startMany" = "Exportieren ({0})";
+"export.pause" = "Pause";
+"export.resume" = "Fortsetzen";
+"export.cancel" = "Abbrechen";
+"export.progress" = "{0}. Gesamt {1}";
+"export.progressMany" = "Datei {0} von {1}: {2}. Gesamt {3}";
+"export.paused" = "{0}, angehalten";
+"export.remaining" = "{0}, noch {1}";
+"export.saved" = "Gespeichert: {0}";
+"export.savedMany" = "Gespeicherte Dateien: {0}";
+"export.reveal" = "Im Finder zeigen";
+"export.size" = "Insgesamt etwa {0}";
+"export.failure" = "{0}: {1}";
+"panel.folder.message" = "Ordner für die fertigen Dateien wählen";
+"panel.folder.button" = "Auswählen";
+"activity.analysis" = "Clip-Analyse";
+"activity.export" = "Videoexport";
+
+/* Diagnostics */
+"chart.title" = "Gyro: roh und repariert";
+"chart.raw" = "Roh";
+"chart.repaired" = "Repariert";
+"chart.whole" = "Ganz";
+"chart.empty" = "Diagramm und Bericht erscheinen, sobald ein Clip geöffnet ist.";
+"axis.0" = "Rollen";
+"axis.1" = "Nicken";
+"axis.2" = "Gieren";
+"advanced.title" = "Erweitert";
+"advanced.response" = "Reaktion auf schnelle Drehungen";
+"advanced.vision" = "Nur aus dem Bild stabilisieren";
+"advanced.vision.text" = "Ignoriert den Gyro und misst die Bewegung nur aus dem Video. Der Clip wird neu analysiert.";
+"optics.title" = "Objektiv und Sensorauslesung";
+"optics.profile" = "Profil";
+"optics.profile.value" = "{0}, {1}";
+"optics.angle" = "Diagonales Sichtfeld";
+"optics.coefficients" = "Koeffizienten k1...k4";
+"optics.focal" = "Brennweite";
+"optics.distortion" = "Verzeichnung";
+"optics.readout" = "Auslesezeit des Sensors";
+"optics.noReadout" = "Die Datei enthält keine Auslesezeit, daher ist die Rolling-Shutter-Korrektur aus.";
+"optics.reset" = "Profilwerte wiederherstellen";
+"sync.title" = "Synchronisierung";
+"sync.offset" = "Versatz";
+"sync.sigma" = "Unsicherheit";
+"sync.typical" = "typischer Wert verwendet";
+"sync.drift" = "Uhrendrift";
+"sync.time" = "Zeit";
+"sync.error" = "Fehler";
+"sensor.title" = "Sensor";
+"sensor.camera" = "Kamera";
+"sensor.noTelemetry" = "keine Flugdaten";
+"sensor.version" = "Gyro-Version";
+"sensor.source" = "Bewegungsquelle";
+"sensor.source.both" = "Gyro und Bild";
+"sensor.source.image" = "nur Bild";
+"sensor.pulses" = "Störimpulse pro Minute";
+"sensor.windows" = "Reparierte Abschnitte";
+"sensor.removed" = "Entfernte Scheindrehung";
+"sensor.rate" = "Abtastrate";
+"report.save" = "Bericht sichern";
+"report.text" = "Der Bericht enthält weder Dateinamen noch Pfade, GPS-Position oder vollständige Seriennummern.";
+"report.failed" = "Der Bericht konnte nicht gesichert werden: {0}";
+"panel.report.button" = "Sichern";
+"files.title" = "Temporäre Dateien";
+"files.used" = "Belegter Speicher";
+"files.clear" = "Temporäre Dateien löschen";
+"files.busy" = "Nach dem Export verfügbar.";
+"files.cleared" = "Gelöscht.";
+"files.text" = "Keel löscht sie nach jedem Export und beim Beenden.";
+
+/* Report file */
+"report.camera" = "Kamera: {0}, Firmware {1}";
+"report.serials" = "Modul: {0}, Einheit: {1}";
+"report.none" = "keine";
+"report.profile" = "Profil: {0} {1}, {2}, {3}";
+"report.source" = "Bewegungsquelle: {0}";
+"report.image" = "Bild: {0} x {1}, {2}, Einzelbilder: {3}";
+"report.optics" = "Sensorauslesung: {0} ms, Brennweite {1} px";
+"report.gyro.faulty" = "Gyro: {0}, fehlerhafte Messwerte, Impulse pro Minute: {1}";
+"report.gyro.healthy" = "Gyro: {0}, Messwerte in Ordnung, Impulse pro Minute: {1}";
+"report.samples" = "Messwerte: {0} Hz, Lücken: {1}, längste {2} ms";
+"report.windows" = "Reparierte Abschnitte: {0}, durch das Bild bestätigt: {1}, aus dem Bild gemessene Einzelbilder: {2}";
+"report.removed" = "Entfernte Scheindrehung: {0}";
+"report.sync" = "Synchronisierung: {0} ms, Fehler {1} ms";
+"report.sync.typical" = "Synchronisierung: {0} ms, typischer Wert, Messung unsicher";
+"report.drift" = "Uhrendrift: {0} ppm";
+"report.point" = "{0} s: {1} ms, Fehler {2} ms";
+"report.crop" = "Beschnitt: im Mittel {0}, max. {1}, Einzelbilder an der Grenze: {2}";
+
+/* Menus and dialogs */
+"menu.about" = "Über Keel";
+"menu.hide" = "Keel ausblenden";
+"menu.hideOthers" = "Andere ausblenden";
+"menu.showAll" = "Alle einblenden";
+"menu.quit" = "Keel beenden";
+"menu.file" = "Ablage";
+"menu.preview" = "Vorschau";
+"menu.window" = "Fenster";
+"menu.minimize" = "Im Dock ablegen";
+"menu.zoom" = "Zoomen";
+"menu.close" = "Fenster schließen";
+"menu.add" = "Clips hinzufügen ...";
+"menu.export" = "Exportieren ...";
+"menu.nextFrame" = "Nächstes Einzelbild";
+"menu.previousFrame" = "Vorheriges Einzelbild";
+"menu.fit" = "An Fenster anpassen";
+"menu.magnify" = "Zoom auf 100 %";
+"menu.in" = "In-Punkt setzen";
+"menu.out" = "Out-Punkt setzen";
+"quit.title" = "Ein Export läuft noch";
+"quit.text" = "Beim Beenden werden unfertige Dateien gelöscht. Fertige bleiben erhalten.";
+"quit.continue" = "Export fortsetzen";
+"quit.confirm" = "Beenden";
+"alert.title" = "Das hat nicht geklappt";
+"alert.close" = "Schließen";
+
+/* About */
+"about.title" = "Über Keel";
+"about.version" = "Version {0}";
+"about.author" = "Autor: Sebastian Jętczak";
+"about.rights" = "Copyright © Sebastian Jętczak. Alle Rechte vorbehalten.";
+"about.privacy" = "Datenschutz";
+"about.licenses" = "Lizenzen";
+"about.noLibraries" = "Keel enthält keine Bibliotheken von Dritten.";
+"about.independent" = "Keel ist ein unabhängiges Programm und steht in keiner Verbindung zu DJI. Die Namen DJI und O4 bezeichnen nur kompatible Hardware.";
+
+/* Errors */
+"error.unreadable" = "Die Datei kann nicht gelesen werden.";
+"error.notMP4" = "Das ist keine MP4- oder MOV-Datei.";
+"error.wrongType" = "Keel öffnet MP4- und MOV-Dateien.";
+"error.noTelemetry" = "Die Datei enthält keine DJI-Flugdaten.";
+"error.damaged" = "Die Datei ist beschädigt oder unvollständig: {0}.";
+"error.noGPU" = "Es wurde kein Metal-fähiger Grafikprozessor gefunden.";
+"error.renderFailed" = "Der Grafikprozessor konnte ein Bild nicht verarbeiten.";
+"error.folderNotWritable" = "In diesem Ordner kann nicht gespeichert werden. Wähle einen anderen.";
+"error.cannotReplaceSource" = "Das Ergebnis darf den Originalclip nicht ersetzen. Wähle einen anderen Ordner.";
+"error.noSpace" = "Nicht genug Speicherplatz. Etwa {0} GB werden benötigt.";
+"error.exportFailed" = "Export fehlgeschlagen: {0}";
+"error.other" = "{0}";
+"damage.truncated" = "die Datei endet zu früh";
+"damage.noHeader" = "der Header fehlt";
+"damage.structure" = "die Dateistruktur ist ungültig";
+"damage.noVideo" = "es gibt keine Videospur";
+"damage.telemetry" = "die Flugdaten sind nicht lesbar";
+"damage.telemetryMismatch" = "die Flugdaten passen nicht zum Video";
+"damage.camera" = "die Kameraparameter sind ungültig";
+"damage.tooShort" = "es gibt zu wenige Einzelbilder";
+"damage.decoding" = "das Video kann nicht dekodiert werden";
+"failure.emptyRange" = "der Bereich ist leer";
+"failure.start" = "der Encoder ist nicht gestartet";
+"failure.decoding" = "die Quelle konnte nicht dekodiert werden";
+"failure.writing" = "die Datei konnte nicht geschrieben werden";
+"failure.frame" = "der Encoder hat ein Bild abgelehnt";
+"failure.audio" = "der Ton konnte nicht geschrieben werden";
+
+/* Units */
+"unit.percent" = "{0} %";
+"unit.fps" = "{0} fps";
+"unit.seconds" = "etwa {0} s";
+"unit.minutes" = "etwa {0} min";
+
+/* Privacy policy; the English text is PRIVACY_POLICY.md */
+"privacy.text" = "Keel läuft vollständig auf deinem Computer und sammelt keine Daten.\n## Daten, die Keel liest\n- Keel liest nur die Aufnahme, die du selbst öffnest: Bild, Ton, Metadaten und Gyrodaten.\n- Die DJI-Flugdaten können Seriennummern von Kamera und Sender enthalten. Keel erkennt daran nur die Gyro-Version und sendet sie nirgendwohin.\n## Netzwerkverbindungen\n- Keel stellt keine Verbindung zum Internet her. Es gibt keine Analyse des Nutzerverhaltens, keine Werbung, keine Konten und keine automatischen Updates.\n- Das Programm läuft in der macOS-Sandbox ohne Netzwerkrecht, daher blockiert auch das System jede Verbindung.\n## Dateien auf der Festplatte\n- Die Originalaufnahme wird weder verändert noch verschoben oder gelöscht.\n- Während des Exports liegt die unfertige Datei im temporären Ordner des Programms, auf den nur dein Benutzerkonto zugreifen kann. Sie wird nach Abschluss, Abbruch oder Fehler und beim Beenden gelöscht. Nach einem Absturz entfernt sie der nächste Start.\n- Dieselben Dateien kannst du unter Diagnose / Erweitert mit „Temporäre Dateien löschen“ entfernen.\n- Keel merkt sich die gewählte Sprache. macOS kann sich die Fensterposition und den zuletzt gewählten Ordner merken. Eine Liste geöffneter Aufnahmen speichert Keel nicht.\n## GPS-Position\n- Enthält eine Aufnahme eine Position in den Metadaten, lässt Keel sie in der fertigen Datei weg. Sie bleibt nur erhalten, wenn du das vor dem Export auswählst.\n## Diagnosebericht\n- Der Bericht entsteht erst, wenn du ihn sicherst, und bleibt an dem Ort, den du auswählst.\n- Er enthält weder Dateinamen noch Pfade, Position oder vollständige Seriennummern.";

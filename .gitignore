@@ -1,0 +1,40 @@
+# Footage and exports
+samples/
+samples/gyroflow_sample
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.lrf
+*.LRF
+*.srt
+*.SRT
+
+# Builds
+.build/
+build/
+dist/
+DerivedData/
+.swiftpm/
+*.app
+*.dmg
+*.xcodeproj
+*.xcworkspace
+Package.resolved
+
+# Cache and system files
+.cache/
+*.log
+*.tmp
+.DS_Store
+
+# Keys and local settings
+.env
+.env.*
+*.pem
+*.key
+*.p8
+*.p12
+*.mobileprovision
+.vscode/
+.idea/

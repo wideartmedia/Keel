@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-label="Keel">
+  <style>
+    path { fill: #161616 }
+    @media (prefers-color-scheme: dark) { path { fill: #f2f2f2 } }
+  </style>
+  <path d="M4.5 27V4.5H59.5V27H52.5V11.5H11.5V27Z"/>
+  <path d="M4.5 34H59.5V41H4.5Z"/>
+  <path d="M20 47H44L37 60H27Z"/>
+</svg>
