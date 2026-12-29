@@ -71,6 +71,7 @@ foreach ($language in 'pl', 'de', 'es') {
 $folder = Split-Path $Program
 $data = if (Test-Path "$folder\portable.txt") { "$folder\Data" } else { "$env:LOCALAPPDATA\Keel" }
 if (Test-Path "$data\settings.json") { Remove-Item "$data\settings.json" }
+$started = Get-Date
 $process = Start-Process $Program -ArgumentList "`"$Clip`"" -PassThru
 try {
     $limit = (Get-Date).AddSeconds(40)
@@ -161,6 +162,9 @@ try {
     if ($rest) { throw "Temporary files were left: $rest" }
     'UI test passed'
 } catch {
+    # Treść nieobsłużonego wyjątku zapisuje tylko dziennik systemu.
+    Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = '.NET Runtime', 'Application Error'; StartTime = $started } -ErrorAction SilentlyContinue |
+        Select-Object -First 2 | ForEach-Object { Write-Host $_.Message }
     if (-not $process.HasExited) { Save $process.MainWindowHandle 'failure'; Stop-Process $process -Force }
     throw
 }

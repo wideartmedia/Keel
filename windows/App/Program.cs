@@ -108,12 +108,17 @@ namespace Keel
                 MessageBox.Show(Tr.Text(problem), "Keel", MessageBoxButton.OK, MessageBoxImage.Error);
                 return 1;
             }
-            var session = new Session();
-            var window = new MainWindow(session);
-            if (arguments.Length > 0) window.Loaded += (s, e) => session.Add(arguments);
+            // Dopiero w trakcie działania pętli komunikatów zadania w tle umieją wrócić na wątek okna.
+            application.Startup += (sender, start) =>
+            {
+                var session = new Session();
+                var window = new MainWindow(session);
+                if (arguments.Length > 0) window.Loaded += (s, e) => session.Add(arguments);
+                window.Show();
+            };
             // Wylogowanie i zamknięcie systemu nie czekają na odpowiedź, ale pliki robocze i tak mają zniknąć.
             application.SessionEnding += (s, e) => Native.keel_work_purge();
-            return application.Run(window);
+            return application.Run();
         }
     }
 

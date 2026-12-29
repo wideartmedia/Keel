@@ -57,7 +57,7 @@ jobs:
 
       - name: Check the user interface
         run: |
-          Set-DisplayResolution -Width 1920 -Height 1080 -Force -ErrorAction SilentlyContinue
+          Set-DisplayResolution -Width 1920 -Height 1080 -Force -ErrorAction SilentlyContinue | Out-Null
           powershell -NoProfile -ExecutionPolicy Bypass -File windows\Tests\ui.ps1 -Program build\windows\portable\Keel\Keel.exe -Clip "$env:RUNNER_TEMP\clip.mp4" -Output build\windows\screens
           if ($LASTEXITCODE) { throw 'UI test failed' }
 
