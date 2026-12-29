@@ -1,0 +1,15 @@
+/* Author: Sebastian Jętczak. Copyright © Sebastian Jętczak. All rights reserved. */
+/* Texts that differ on Windows. Everything else comes from resources. */
+"export.reveal" = "Im Explorer zeigen";
+"preset.editing.text" = "HEVC, jedes Bild ein Keyframe, große Dateien.";
+"export.reduced" = "In 8 Bit gespeichert, weil dieser Computer keinen 10-Bit-HEVC-Encoder hat.";
+"error.noGPU" = "Es wurde kein Grafiktreiber mit Direct3D 11 gefunden.";
+"error.noDecoder" = "Windows kann dieses Video nicht dekodieren. DJI-O4-Aufnahmen benötigen die HEVC-Videoerweiterungen aus dem Microsoft Store.";
+"error.noEncoder" = "Windows hat auf diesem Computer keinen HEVC-Encoder. Installiere die HEVC-Videoerweiterungen aus dem Microsoft Store oder wähle die H.264-Qualität.";
+"error.noMedia" = "Keel benötigt die Medienkomponenten von Windows. Installiere unter Windows N das Media Feature Pack in den Einstellungen unter Optionale Features.";
+"error.engine" = "KeelEngine.dll konnte nicht geladen werden. Installiere Keel neu oder entpacke das ganze Archiv noch einmal.";
+"store.open" = "Microsoft Store öffnen";
+"panel.report.type" = "Textdatei";
+"panel.open.type" = "MP4- und MOV-Videos";
+"system.graphics" = "Grafikkarte";
+"privacy.text" = "Keel läuft vollständig auf deinem Computer und sammelt keine Daten.\n## Daten, die Keel liest\n- Keel liest nur die Aufnahme, die du selbst öffnest: Bild, Ton, Metadaten und Gyrodaten.\n- Die DJI-Flugdaten können Seriennummern von Kamera und Sender enthalten. Keel erkennt daran nur die Gyro-Version und sendet sie nirgendwohin.\n## Netzwerkverbindungen\n- Keel stellt keine Verbindung zum Internet her. Es gibt keine Analyse des Nutzerverhaltens, keine Werbung, keine Konten und keine automatischen Updates.\n## Dateien auf der Festplatte\n- Die Originalaufnahme wird weder verändert noch verschoben oder gelöscht.\n- Während des Exports liegt die unfertige Datei in %LOCALAPPDATA%\\Keel\\Temp, worauf nur dein Benutzerkonto zugreifen kann. In der portablen Version ist es der Ordner Data neben dem Programm. Sie wird nach Abschluss, Abbruch oder Fehler und beim Beenden gelöscht. Nach einem Absturz entfernt sie der nächste Start.\n- Dieselben Dateien kannst du unter Diagnose / Erweitert mit „Temporäre Dateien löschen“ entfernen.\n- Keel speichert im selben Ordner nur die gewählte Sprache. Windows kann sich den zuletzt gewählten Ordner merken. Die Deinstallation entfernt das Programm zusammen mit diesem Ordner. Eine Liste geöffneter Aufnahmen speichert Keel nicht.\n## GPS-Position\n- Enthält eine Aufnahme eine Position in den Metadaten, lässt Keel sie in der fertigen Datei immer weg.\n## Diagnosebericht\n- Der Bericht entsteht erst, wenn du ihn sicherst, und bleibt an dem Ort, den du auswählst.\n- Er enthält weder Dateinamen noch Pfade, Position oder vollständige Seriennummern.";

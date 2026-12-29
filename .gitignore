@@ -18,6 +18,15 @@ DerivedData/
 .swiftpm/
 *.app
 *.dmg
+*.exe
+*.msi
+*.zip
+*.dll
+*.pdb
+bin/
+obj/
+.vs/
+*.user
 *.xcodeproj
 *.xcworkspace
 Package.resolved

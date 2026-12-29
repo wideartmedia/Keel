@@ -1,0 +1,15 @@
+/* Author: Sebastian Jętczak. Copyright © Sebastian Jętczak. All rights reserved. */
+/* Texts that differ on Windows. Everything else comes from resources. */
+"export.reveal" = "Mostrar en el Explorador";
+"preset.editing.text" = "HEVC, cada fotograma es clave, archivos grandes.";
+"export.reduced" = "Guardado en 8 bits, porque este ordenador no tiene un codificador HEVC de 10 bits.";
+"error.noGPU" = "No se encontró un controlador gráfico compatible con Direct3D 11.";
+"error.noDecoder" = "Windows no puede decodificar este vídeo. Las grabaciones de DJI O4 necesitan las extensiones de vídeo HEVC de Microsoft Store.";
+"error.noEncoder" = "Windows no tiene un codificador HEVC en este ordenador. Instala las extensiones de vídeo HEVC de Microsoft Store o elige la calidad H.264.";
+"error.noMedia" = "Keel necesita los componentes multimedia de Windows. En Windows N, instala Media Feature Pack en Configuración, en las características opcionales.";
+"error.engine" = "No se pudo cargar KeelEngine.dll. Vuelve a instalar Keel o descomprime de nuevo todo el archivo.";
+"store.open" = "Abrir Microsoft Store";
+"panel.report.type" = "Archivo de texto";
+"panel.open.type" = "Vídeos MP4 y MOV";
+"system.graphics" = "Tarjeta gráfica";
+"privacy.text" = "Keel funciona por completo en tu ordenador y no recopila ningún dato.\n## Datos que lee el programa\n- Keel solo lee el vídeo que abres tú: imagen, sonido, metadatos y datos del giroscopio.\n- La telemetría de DJI puede incluir los números de serie de la cámara y del transmisor. Keel los usa solo para reconocer la versión del giroscopio y no los envía a ningún sitio.\n## Conexiones de red\n- Keel no se conecta a internet. No tiene analítica, publicidad, cuentas ni actualizaciones automáticas.\n## Archivos en el disco\n- El vídeo original no se modifica, no se mueve ni se borra.\n- Durante la exportación, el archivo sin terminar está en %LOCALAPPDATA%\\Keel\\Temp, accesible solo para tu cuenta. En la versión portátil es la carpeta Data junto al programa. Se borra al terminar, al cancelar, si hay un error y al cerrar el programa. Tras un fallo, lo elimina el siguiente inicio.\n- Puedes borrar esos mismos archivos con «Borrar archivos temporales» en Diagnóstico / Avanzado.\n- Keel guarda en esa misma carpeta solo el idioma elegido. Windows puede recordar la última carpeta elegida. Al desinstalar se eliminan el programa y esa carpeta. Keel no guarda una lista de los vídeos abiertos.\n## Ubicación GPS\n- Si el vídeo incluye una ubicación en los metadatos, Keel siempre la omite en el archivo final.\n## Informe de diagnóstico\n- El informe se crea solo cuando lo guardas y se queda en el lugar que elijas.\n- No incluye el nombre del archivo, rutas, ubicación ni números de serie completos.";

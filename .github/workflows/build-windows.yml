@@ -1,0 +1,110 @@
+name: Windows build
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      release:
+        description: 'Attach the packages to this release, for example v1.0.0. Leave empty to only build and test.'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SWIFT: '6.4.4'
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+
+      # Media Foundation is not enabled on Windows Server by default.
+      - name: Install Swift and Media Foundation
+        run: |
+          $feature = Start-Job { Install-WindowsFeature Server-Media-Foundation }
+          $file = "$env:RUNNER_TEMP\swift.exe"
+          curl.exe -fsSL --retry 3 -o $file "https://download.swift.org/swift-$env:SWIFT-release/windows10/swift-$env:SWIFT-RELEASE/swift-$env:SWIFT-RELEASE-windows10.exe"
+          if ($LASTEXITCODE) { throw 'Swift download failed' }
+          $signature = Get-AuthenticodeSignature $file
+          "Signature: $($signature.Status), $($signature.SignerCertificate.Subject)"
+          if ($signature.Status -ne 'Valid') { throw 'The Swift installer is not signed' }
+          $setup = Start-Process $file -ArgumentList '/quiet', '/norestart' -Wait -PassThru
+          if ($setup.ExitCode -notin 0, 3010) { throw "Swift setup failed with code $($setup.ExitCode)" }
+          foreach ($scope in 'Machine', 'User') {
+            [Environment]::GetEnvironmentVariable('Path', $scope) -split ';' | Where-Object { $_ -match 'Swift' } | Add-Content $env:GITHUB_PATH
+            $sdk = [Environment]::GetEnvironmentVariable('SDKROOT', $scope)
+            if ($sdk) { "SDKROOT=$sdk" | Add-Content $env:GITHUB_ENV }
+          }
+          $result = Receive-Job $feature -Wait
+          "Media Foundation: $($result.ExitCode)"
+
+      - name: Test and build
+        env:
+          KEEL_TEST_CLIP: ${{ runner.temp }}\clip.mp4
+        run: ./windows/build.ps1 -Test
+
+      - name: Check the user interface
+        run: |
+          Set-DisplayResolution -Width 1920 -Height 1080 -Force -ErrorAction SilentlyContinue
+          powershell -NoProfile -ExecutionPolicy Bypass -File windows\Tests\ui.ps1 -Program build\windows\portable\Keel\Keel.exe -Clip "$env:RUNNER_TEMP\clip.mp4" -Output build\windows\screens
+          if ($LASTEXITCODE) { throw 'UI test failed' }
+
+      - name: Check installation and removal
+        run: |
+          $paths = { [Environment]::GetEnvironmentVariable('Path', 'Machine') + [Environment]::GetEnvironmentVariable('Path', 'User') }
+          $before = & $paths
+          $program = "$env:LOCALAPPDATA\Programs\Keel"
+          $setup = (Get-Item dist\*-Setup.exe).FullName
+          $run = Start-Process $setup -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait -PassThru
+          if ($run.ExitCode -or -not (Test-Path "$program\Keel.exe")) { throw "Installation failed: $($run.ExitCode)" }
+          if (-not (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Keel.lnk")) { throw 'No Start menu shortcut' }
+          powershell -NoProfile -ExecutionPolicy Bypass -File windows\Tests\ui.ps1 -Program "$program\Keel.exe" -Clip "$env:RUNNER_TEMP\clip.mp4" -Output build\windows\installed
+          if ($LASTEXITCODE) { throw 'The installed program failed' }
+          Start-Process "$program\unins000.exe" -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait
+          for ($i = 0; $i -lt 50 -and (Test-Path $program); $i++) { Start-Sleep -Milliseconds 200 }
+          foreach ($left in $program, "$env:LOCALAPPDATA\Keel", "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Keel.lnk") { if (Test-Path $left) { throw "Left after removal: $left" } }
+          if ((& $paths) -ne $before) { throw 'PATH was changed' }
+          if (Get-ChildItem HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall | Get-ItemProperty | Where-Object DisplayName -like 'Keel*') { throw 'Machine-wide entry found' }
+          'Installation and removal passed'
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screens
+          path: build/windows/screens
+          if-no-files-found: ignore
+          retention-days: 5
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: dist/Keel-*-Windows-x64*
+          retention-days: 5
+
+      # Only the Windows files are uploaded, so the macOS image in the release stays as it is.
+      - name: Attach to the release
+        if: github.ref_type == 'tag' || inputs.release != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release || github.ref_name }}
+        run: |
+          gh release view $env:TAG *> $null
+          if ($LASTEXITCODE) {
+            gh release create $env:TAG --verify-tag --title "Keel $($env:TAG.TrimStart('v'))" --notes 'Windows 10/11 (x64) packages. The macOS image is added separately.'
+            if ($LASTEXITCODE) { throw 'The release could not be created' }
+          }
+          gh release upload $env:TAG (Get-Item dist\Keel-*-Windows-x64*).FullName --clobber
+          if ($LASTEXITCODE) { throw 'Upload failed' }
+          gh release view $env:TAG --json assets --jq '.assets[] | "\(.name) \(.size)"'

@@ -1,0 +1,14 @@
+/* Author: Sebastian Jętczak. Copyright © Sebastian Jętczak. All rights reserved. */
+/* Texts that differ on Windows. Everything else comes from resources. */
+"export.reveal" = "Show in Explorer";
+"preset.editing.text" = "HEVC, every frame a keyframe, large files.";
+"export.reduced" = "Saved in 8-bit color, because this computer has no 10-bit HEVC encoder.";
+"error.noGPU" = "No graphics driver compatible with Direct3D 11 was found.";
+"error.noDecoder" = "Windows cannot decode this video. DJI O4 footage needs the HEVC Video Extensions from Microsoft Store.";
+"error.noEncoder" = "Windows has no HEVC encoder on this computer. Install the HEVC Video Extensions from Microsoft Store or choose Preview / Social.";
+"error.noMedia" = "Keel needs the Windows media components. On Windows N, install the Media Feature Pack in Settings, Optional features.";
+"error.engine" = "KeelEngine.dll could not be loaded. Reinstall Keel or unpack the whole archive again.";
+"store.open" = "Open Microsoft Store";
+"panel.report.type" = "Text file";
+"panel.open.type" = "MP4 and MOV video";
+"system.graphics" = "Graphics";
