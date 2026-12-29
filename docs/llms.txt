@@ -1,0 +1,48 @@
+# Keel
+
+> Keel is a desktop app for macOS and Windows that stabilizes FPV footage from the DJI O4 Pro and DJI O4 (Lite) Air Unit. It reads the gyro data and lens profile stored in the clip, repairs false gyro readings produced by the newer gyro version of the O4 Pro and corrects fisheye distortion. All processing is offline.
+
+- Author: Sebastian Jętczak
+- Version: 1.0.0, released 2026-12-29
+- Price: free download
+- License: all rights reserved. The source code can be viewed on GitHub, but Keel is not open source.
+- Interface languages: English, Polish, German, Spanish
+
+## The problem it addresses
+
+Many O4 Pro units produced in 2026 use a different gyro chip, marked 1469D (ICM-40609-D), instead of the MP66. Under motor vibration it can report short rotations that did not happen. The original clip looks smooth, but it jitters after stabilization. Keel detects these readings, compares them with the motion visible in the image and removes the false part. It repairs recorded clips only and does not change the camera.
+
+## Features
+
+- Automatic gyro sync and lens profile, read from the clip
+- Gyro repair checked against the image
+- Fisheye and lens distortion correction, 0 to 100%
+- Rolling shutter compensation, horizon lock, zoom limit, smoothness from 0 to 100%
+- Split, side-by-side, toggle and crop comparison, BEFORE/AFTER clip export
+- Batch export: HEVC in the resolution and bit depth of the source, H.264, and ProRes 422 HQ on macOS only
+- Stabilization from the image alone for clips without gyro data
+- No account, upload, analytics or telemetry
+
+## Requirements
+
+- macOS: Mac with Apple silicon, macOS 14 or later
+- Windows: 64-bit Windows 10 (version 1903 or later) or Windows 11, DirectX 11 graphics card, HEVC Video Extensions
+- Recording: original MP4 or MOV file from the camera, RockSteady off, field of view set to Wide
+
+## Test status
+
+- Tested on macOS: O4 Pro, 4K 4:3, 50 and 60 fps, 10-bit HEVC, clips from both gyro versions
+- Supported in code but not tested with real footage: O4 Lite, 16:9, 4K/120, 2.7K, 1080p, D-Log M
+- Windows: tested automatically with a generated clip, not yet with O4 recordings on a computer with a graphics card
+- The macOS app is not notarized and the Windows files are not digitally signed
+
+## How it differs from Gyroflow
+
+Gyroflow is open source, supports many cameras and has editor plugins. Since version 1.7.0 its Optical correction also handles the new O4 Pro gyro. Keel supports only the DJI O4 family and runs lens selection, sync and gyro repair automatically.
+
+## Links
+
+- [Website](https://wideartmedia.github.io/Keel/): overview, supported modes and FAQ
+- [Download](https://github.com/wideartmedia/Keel/releases/latest): macOS .dmg, Windows installer and .zip
+- [Repository and installation guide](https://github.com/wideartmedia/Keel)
+- [Privacy policy](https://github.com/wideartmedia/Keel/blob/main/PRIVACY_POLICY.md)

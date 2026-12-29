@@ -1,37 +1,52 @@
-<p align="center"><img src="docs/assets/github-banner.png" alt="Keel" width="100%"></p>
+<p align="center"><img src="docs/assets/github-banner.png" alt="Keel, stabilization app for DJI O4 and O4 Pro FPV footage" width="100%"></p>
 
-# Keel
+# Keel: DJI O4 Pro stabilization and gyro fix for macOS and Windows
 
-Keel is an app for macOS and Windows that stabilizes FPV footage from the DJI O4 Air Unit and O4 Pro and corrects lens distortion. It reads the gyro data stored in the clip, syncs it with the image and repairs the glitches produced by the newer gyro version.
+Keel stabilizes FPV footage from the DJI O4 Pro and DJI O4 (Lite) Air Unit on macOS and Windows. It reads the gyro data and lens profile stored in the clip, syncs them with the image, corrects fisheye distortion and exports 10-bit 4K video. Everything runs offline.
 
-**Download:** [macOS (.dmg)](https://github.com/wideartmedia/Keel/releases/latest) | [Windows 10/11 x64 (.exe or .zip)](https://github.com/wideartmedia/Keel/releases/latest)
+Clips from many O4 Pro units made in 2026 look smooth in the goggles but jitter after stabilization, because the new gyro (1469D, ICM-40609-D) reports rotations that did not happen. Keel detects these readings, compares them with the image and repairs the gyro data of the recorded clip.
 
-![Stabilization stage](docs/assets/showcase-ui.png)
+**[Download the latest release](https://github.com/wideartmedia/Keel/releases/latest)** for macOS (.dmg) or Windows 10/11 x64 (.exe or .zip) | **[Website and FAQ](https://wideartmedia.github.io/Keel/)**
+
+![Keel stabilizing a DJI O4 Pro 4K clip, with smoothness, lens correction and horizon lock controls](docs/assets/showcase-ui.png)
 
 ## Features
 
-- Automatic gyro sync and lens profile, read from the clip
-- Gyro glitch repair, checked against the image
-- Rolling shutter compensation, horizon lock and a zoom limit
-- Split, side-by-side and toggle comparison
-- Export queue: HEVC and H.264, on macOS also ProRes
-- English, Polish, German and Spanish interface
-- Works offline. Nothing is uploaded and there is no analytics, see the [privacy policy](PRIVACY_POLICY.md)
+| Feature | What it does |
+| --- | --- |
+| Gyro sync | Aligns gyro data with the image automatically |
+| Gyro repair | Removes false readings of the new O4 Pro gyro, checked against the image |
+| Lens correction | Straightens the fisheye image with the lens data stored in the clip, from 0 to 100% |
+| Rolling shutter, horizon lock, zoom limit | Corrects sensor readout, keeps the view level and controls the crop |
+| Comparison | Split, side-by-side, toggle and crop views, BEFORE/AFTER clip export |
+| Batch export | Queue with HEVC and H.264, on macOS also ProRes 422 HQ |
+| Offline | Nothing is uploaded and there is no analytics, see the [privacy policy](PRIVACY_POLICY.md) |
+| Languages | English, Polish, German and Spanish |
 
-![Before and after, newer gyro version](docs/assets/showcase-compare-new-gyro.png)
+![DJI O4 Pro footage from the new gyro before and after stabilization in Keel](docs/assets/showcase-compare-new-gyro.png)
 
-Keel has been tested with O4 Pro clips (4K 4:3, 50 and 60 fps) from both gyro versions. The O4 Lite, 16:9 and 4K/120 modes are supported in code, but have not been tested with real footage yet.
+## Supported DJI O4 cameras
+
+| Camera | Recording mode | Status |
+| --- | --- | --- |
+| O4 Pro | 4K 4:3, 50 and 60 fps, 10-bit HEVC | Tested on macOS with clips from both gyro versions |
+| O4 Pro | Other 4K 4:3 frame rates, 4K 16:9 up to 120 fps, 2.7K, 1080p, D-Log M | Supported in code, not tested with real footage yet |
+| O4 (Lite) | 4K up to 60 fps, 1080p up to 120 fps | Supported in code, not tested with real footage yet |
+
+Record with RockSteady off and the field of view set to Wide, otherwise the camera does not save gyro data. Clips without gyro data can be stabilized from the image alone.
 
 The Windows version uses the same analysis and stabilization code. Its decoding, rendering, export and interface are tested automatically on Windows Server with a generated H.264 clip. It has not been tested yet with O4 recordings on a computer with a graphics card.
 
+The website has a [comparison with Gyroflow, RockSteady and other tools](https://wideartmedia.github.io/Keel/#compare) and [answers to common questions](https://wideartmedia.github.io/Keel/#faq).
+
 ## Requirements
 
-**macOS**
+### macOS
 
 - Mac with Apple silicon
 - macOS 14 or later
 
-**Windows**
+### Windows
 
 - Windows 10 (version 1903 or later) or Windows 11, 64-bit
 - Graphics card with DirectX 11

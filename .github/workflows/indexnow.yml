@@ -1,0 +1,39 @@
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Wait for the published page and notify search engines
+        run: |
+          site=$(grep -o '<loc>[^<]*' docs/sitemap.xml | head -1 | cut -d'>' -f2)
+          file=$(ls docs | grep -E '^[0-9a-f]{32}\.txt$')
+          for path in index.html sitemap.xml "$file"; do
+            for attempt in $(seq 40); do
+              curl -fsS "$site$path?commit=$GITHUB_SHA-$attempt" 2>/dev/null | cmp -s - "docs/$path" && continue 2
+              sleep 15
+            done
+            echo "::error::$path is not published yet"
+            exit 1
+          done
+          grep -o '<loc>[^<]*' docs/sitemap.xml | cut -d'>' -f2 | jq -Rn --arg key "${file%.txt}" --arg location "$site$file" \
+            '[inputs] | {host: (.[0] | split("/")[2]), key: $key, keyLocation: $location, urlList: .}' > request.json
+          status=$(curl -sS -o response.txt -w '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' \
+            --data @request.json https://api.indexnow.org/indexnow)
+          echo "IndexNow answered $status"
+          [ "$status" = 200 ] || [ "$status" = 202 ] || { cat response.txt; exit 1; }

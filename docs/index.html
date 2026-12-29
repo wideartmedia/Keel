@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJI O4 Pro Stabilization and Gyro Fix, Mac &amp; Windows | Keel</title>
+<meta name="description" content="Fix shaky DJI O4 Pro footage from the new gyro. Keel stabilizes O4 and O4 Pro clips, corrects fisheye and works offline on Mac and Windows. Free download.">
+<meta name="author" content="Sebastian Jętczak">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wideartmedia.github.io/Keel/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Keel">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Keel: DJI O4 Pro stabilization and gyro fix for Mac and Windows">
+<meta property="og:description" content="Stabilizes DJI O4 and O4 Pro FPV footage, repairs the gyro data of clips from the new gyro version and corrects fisheye. Works offline.">
+<meta property="og:url" content="https://wideartmedia.github.io/Keel/">
+<meta property="og:image" content="https://wideartmedia.github.io/Keel/assets/github-banner.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Keel logo over a stabilized FPV drone view of a city and forest">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Keel: DJI O4 Pro stabilization and gyro fix for Mac and Windows">
+<meta name="twitter:description" content="Stabilizes DJI O4 and O4 Pro FPV footage, repairs the gyro data of clips from the new gyro version and corrects fisheye. Works offline.">
+<meta name="twitter:image" content="https://wideartmedia.github.io/Keel/assets/github-banner.png">
+<meta name="twitter:image:alt" content="Keel logo over a stabilized FPV drone view of a city and forest">
+<meta name="theme-color" content="#f6f6f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1d1d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/app-icon-1024.png">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://wideartmedia.github.io/Keel/#app",
+   "name": "Keel",
+   "description": "Fix shaky DJI O4 Pro footage from the new gyro. Keel stabilizes O4 and O4 Pro clips, corrects fisheye and works offline on Mac and Windows. Free download.",
+   "url": "https://wideartmedia.github.io/Keel/",
+   "applicationCategory": "MultimediaApplication",
+   "applicationSubCategory": "VideoApplication",
+   "operatingSystem": "macOS 14 or later, Windows 10, Windows 11",
+   "processorRequirements": "Apple silicon (macOS), 64-bit x86 (Windows)",
+   "softwareVersion": "1.0.0",
+   "datePublished": "2026-12-29",
+   "downloadUrl": "https://github.com/wideartmedia/Keel/releases/latest",
+   "releaseNotes": "https://github.com/wideartmedia/Keel/releases/latest",
+   "license": "https://github.com/wideartmedia/Keel/blob/main/LICENSE",
+   "sameAs": "https://github.com/wideartmedia/Keel",
+   "inLanguage": [
+    "en",
+    "pl",
+    "de",
+    "es"
+   ],
+   "image": "https://wideartmedia.github.io/Keel/assets/app-icon-1024.png",
+   "screenshot": [
+    "https://wideartmedia.github.io/Keel/assets/showcase-ui.png",
+    "https://wideartmedia.github.io/Keel/assets/showcase-compare-new-gyro.png"
+   ],
+   "featureList": [
+    "Stabilization of DJI O4 and O4 Pro footage with gyro data",
+    "Repair of false gyro readings, checked against the image",
+    "Automatic gyro sync and lens profile",
+    "Fisheye and lens distortion correction",
+    "Rolling shutter compensation",
+    "Horizon lock and zoom limit",
+    "Before and after comparison",
+    "Batch export in HEVC and H.264, on macOS also ProRes",
+    "Offline processing without analytics"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://github.com/wideartmedia/Keel/releases/latest"
+   },
+   "author": {
+    "@id": "https://wideartmedia.github.io/Keel/#author"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://wideartmedia.github.io/Keel/#author",
+   "name": "Sebastian Jętczak"
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://wideartmedia.github.io/Keel/#faq",
+   "url": "https://wideartmedia.github.io/Keel/",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can the DJI O4 Pro gyro issue be fixed in clips I already recorded?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Often, yes, if the original clip looks smooth and the jitter appears only after stabilization. Keel compares the gyro data with the image and removes rotations that did not happen. It needs the original file from the camera, recorded with RockSteady off."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I know if my O4 Pro has the new gyro?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Open a clip in Keel. It reads the production date from the serial number in the file and shows \"old gyro\" or \"new gyro\". This is an estimate: units made around January 2026 can be shown as unknown. Not every unit with the new gyro has a problem."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Keel work with the DJI O4 Lite?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, the O4 Air Unit, often called O4 Lite, is supported in code, including its lens and recording modes. It has not been tested with real O4 Lite footage yet, so compare the result with the original before a long export."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Keel remove fisheye distortion from O4 Pro footage?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Keel straightens the image with the lens data stored in the clip. You can set the correction from 0 to 100% to keep some of the wide-angle look."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is Keel different from Gyroflow?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Keel is made only for the DJI O4 family. It picks the lens, syncs the gyro and repairs its data automatically in four steps: import, stabilization, compare and export. Gyroflow is open source, supports many more cameras, offers editor plugins and more settings, and can also correct the new O4 Pro gyro with Optical correction."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I stabilize several clips at once, in 4K and 10-bit?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Add several clips, apply the same settings to all of them and export them in one queue. HEVC export keeps the resolution and 10-bit depth of the source. On Windows, 10-bit export depends on the video encoder of the computer. Keel does not apply a LUT, and D-Log M clips have not been tested yet."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What do I need to run Keel on Mac or Windows?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On a Mac you need Apple silicon and macOS 14 or later. On a PC you need 64-bit Windows 10 (version 1903 or later) or Windows 11, a DirectX 11 graphics card and the HEVC Video Extensions from the Microsoft Store. The apps are not notarized or digitally signed, so both systems show a warning at the first launch. The installation steps explain what to click."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Keel work offline, without uploading footage?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. All processing happens on your computer. Keel has no account, analytics or telemetry, and it never changes the original files."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Keel free and open source?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Keel can be downloaded free of charge. It is not open source: the code can be viewed on GitHub, but all rights are reserved."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which languages does Keel support?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The interface is available in English, Polish, German and Spanish. You can switch the language in the app at any time."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+  <a class="brand" href="./"><img src="assets/logo-mark.svg" alt="" width="30" height="30">Keel</a>
+  <nav aria-label="Page">
+    <a href="#new-gyro">New gyro</a>
+    <a href="#features">Features</a>
+    <a href="#modes">Supported modes</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://github.com/wideartmedia/Keel">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <h1 id="title">Stabilize DJI O4 Pro footage, even from the new gyro</h1>
+    <p class="lead">Keel is an app for Mac and Windows that stabilizes FPV clips from the DJI O4 Pro and O4 (Lite) Air Unit. It reads the gyro data and lens profile stored in the clip, repairs false gyro readings and straightens the fisheye image.</p>
+    <div class="actions" id="download">
+      <a class="button" href="https://github.com/wideartmedia/Keel/releases/latest">Download for macOS</a>
+      <a class="button" href="https://github.com/wideartmedia/Keel/releases/latest">Download for Windows</a>
+    </div>
+    <p class="note">Free download, version 1.0.0. Mac with Apple silicon and macOS 14 or later, or 64-bit Windows 10 and 11 with a DirectX 11 graphics card.</p>
+    <figure>
+      <img src="assets/showcase-ui.png" width="1760" height="1113" fetchpriority="high" alt="Keel window with four DJI O4 Pro clips, a stabilized 4K 4:3 preview and controls for smoothness, lens correction, horizon lock and zoom limit">
+      <figcaption>The list shows which gyro version recorded each clip.</figcaption>
+    </figure>
+  </section>
+
+  <section id="new-gyro" aria-labelledby="new-gyro-title">
+    <h2 id="new-gyro-title">Why new DJI O4 Pro footage shakes after stabilization</h2>
+    <p>Pilots report that clips from many O4 Pro units made in 2026 look clean in the goggles, then jitter once RockSteady or Gyroflow stabilizes them. <a href="https://oscarliang.com/dji-o4-pro-gyro-stabilization-issue/">Oscar Liang's report</a> links this to a different gyro chip, marked 1469D (ICM-40609-D), used in place of the earlier MP66. The O4 Lite has the same chip.</p>
+    <div class="columns">
+      <article>
+        <h3>What goes wrong</h3>
+        <p>Under motor vibration the gyro reports short rotations that never happened. Stabilization corrects them anyway, so the picture jumps although the original clip is smooth.</p>
+      </article>
+      <article>
+        <h3>What Keel does</h3>
+        <p>It finds these false readings, compares them with the motion visible in the image and removes the part that did not happen. Real fast turns stay in the data.</p>
+      </article>
+      <article>
+        <h3>What it cannot do</h3>
+        <p>Keel repairs recorded clips. It does not change the camera or the goggles feed. Shake visible in the original clip has to be fixed on the drone: check the props, motors, tune and camera mount.</p>
+      </article>
+    </div>
+    <figure>
+      <img src="assets/showcase-compare-new-gyro.png" width="1600" height="600" loading="lazy" decoding="async" alt="DJI O4 Pro frame recorded with the new gyro, before and after: the tilted, curved field becomes level and straight in Keel">
+      <figcaption>One frame of an O4 Pro clip from the new gyro version, before and after stabilization, lens correction and horizon lock.</figcaption>
+    </figure>
+  </section>
+
+  <section id="features" aria-labelledby="features-title">
+    <h2 id="features-title">What Keel does with a clip</h2>
+    <div class="columns">
+      <article>
+        <h3>Automatic gyro sync</h3>
+        <p>Gyro data and image are aligned without sync points or a lens profile to look up. Smoothness goes from 0 to 100%.</p>
+      </article>
+      <article>
+        <h3>Fisheye and lens correction</h3>
+        <p>Keel uses the lens data stored in the clip and lets you choose how much to straighten the wide-angle image.</p>
+      </article>
+      <article>
+        <h3>Rolling shutter and horizon lock</h3>
+        <p>Each frame is corrected for sensor readout time. Horizon lock keeps the view level, and a zoom limit controls how much is cropped.</p>
+      </article>
+      <article>
+        <h3>Before and after comparison</h3>
+        <p>Check the result split, side by side or by switching, and see which part of the original is cropped. You can also export a BEFORE/AFTER clip.</p>
+      </article>
+      <article>
+        <h3>Batch export in 10-bit 4K</h3>
+        <p>Apply settings to all clips and export them in one queue. HEVC keeps the resolution and bit depth of the source. H.264 is there for sharing, ProRes 422 HQ for editing on macOS.</p>
+      </article>
+      <article>
+        <h3>Offline and private</h3>
+        <p>Footage, gyro and GPS data stay on your computer. There is no account, upload or analytics. See the <a href="https://github.com/wideartmedia/Keel/blob/main/PRIVACY_POLICY.md">privacy policy</a>.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="modes" aria-labelledby="modes-title">
+    <h2 id="modes-title">Supported DJI O4 Pro and O4 Lite modes</h2>
+    <p>Keel opens the original MP4 or MOV files from the camera. Turn RockSteady off and set the field of view to Wide before you record. According to the <a href="https://docs.gyroflow.xyz/app/getting-started/supported-cameras/dji">Gyroflow documentation</a>, DJI cameras do not save gyro data otherwise. Clips without gyro data can still be stabilized from the image alone.</p>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="modes-title">
+      <table>
+        <thead>
+          <tr><th scope="col">Camera</th><th scope="col">Recording mode</th><th scope="col">Status in Keel 1.0.0</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">O4 Pro</th><td>4K 4:3 (3840×2880), 50 and 60 fps, 10-bit HEVC</td><td>Tested on macOS with clips from both gyro versions</td></tr>
+          <tr><th scope="row">O4 Pro</th><td>4K 4:3 at 30 and 48 fps, 4K 16:9 up to 120 fps, 2.7K and 1080p, D-Log M</td><td>Supported in code, not tested with real footage yet</td></tr>
+          <tr><th scope="row">O4 (Lite)</th><td>4K 4:3 and 16:9 up to 60 fps, 1080p up to 120 fps</td><td>Supported in code, not tested with real footage yet</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The Windows version uses the same analysis and stabilization code. So far it has been tested only automatically, with a generated clip, and not yet with O4 recordings on a computer with a graphics card.</p>
+  </section>
+
+  <section id="compare" aria-labelledby="compare-title">
+    <h2 id="compare-title">Keel, Gyroflow and other ways to stabilize O4 footage</h2>
+    <p>Keel handles one camera family and asks for few decisions. If you use other cameras or want to stabilize inside a video editor, Gyroflow is the better choice.</p>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="compare-title">
+      <table>
+        <thead>
+          <tr><th scope="col">Tool</th><th scope="col">DJI O4 footage</th><th scope="col">Good to know</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Keel</th><td>O4 and O4 Pro, on macOS and Windows</td><td>Gyro repair runs automatically. There are no editor plugins, and other cameras are not a target.</td></tr>
+          <tr><th scope="row">RockSteady</th><td>In the camera, while recording</td><td>Needs no computer. The field of view is limited to Standard, and the result cannot be changed later.</td></tr>
+          <tr><th scope="row">Gyroflow</th><td>O3, O4 and many other cameras</td><td>Open source, with a render queue and editor plugins. Since version 1.7.0 its Optical correction also handles the new O4 Pro gyro. You turn it on and run it for the clip.</td></tr>
+          <tr><th scope="row">DaVinci Resolve</th><td>Stabilizes from the image</td><td>Its own gyro stabilization was made for Blackmagic cameras. The Gyroflow plugin adds DJI gyro data.</td></tr>
+          <tr><th scope="row">GoPro Player (ReelSteady)</th><td>Made for GoPro footage</td><td>ReelSteady is now called HyperSmooth Pro.</td></tr>
+          <tr><th scope="row">Sony Catalyst Browse</th><td>Made for Sony footage</td><td>Uses the gyro metadata of Sony cameras.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Checked in December 2026 against public documentation. Keel is not affiliated with DJI or the makers of these tools.</p>
+  </section>
+
+  <section id="faq" class="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions about DJI O4 stabilization</h2>
+    <article>
+      <h3>Can the DJI O4 Pro gyro issue be fixed in clips I already recorded?</h3>
+      <p>Often, yes, if the original clip looks smooth and the jitter appears only after stabilization. Keel compares the gyro data with the image and removes rotations that did not happen. It needs the original file from the camera, recorded with RockSteady off.</p>
+    </article>
+    <article>
+      <h3>How do I know if my O4 Pro has the new gyro?</h3>
+      <p>Open a clip in Keel. It reads the production date from the serial number in the file and shows "old gyro" or "new gyro". This is an estimate: units made around January 2026 can be shown as unknown. Not every unit with the new gyro has a problem.</p>
+    </article>
+    <article>
+      <h3>Does Keel work with the DJI O4 Lite?</h3>
+      <p>Yes, the O4 Air Unit, often called O4 Lite, is supported in code, including its lens and recording modes. It has not been tested with real O4 Lite footage yet, so compare the result with the original before a long export.</p>
+    </article>
+    <article>
+      <h3>Does Keel remove fisheye distortion from O4 Pro footage?</h3>
+      <p>Yes. Keel straightens the image with the lens data stored in the clip. You can set the correction from 0 to 100% to keep some of the wide-angle look.</p>
+    </article>
+    <article>
+      <h3>How is Keel different from Gyroflow?</h3>
+      <p>Keel is made only for the DJI O4 family. It picks the lens, syncs the gyro and repairs its data automatically in four steps: import, stabilization, compare and export. Gyroflow is open source, supports many more cameras, offers editor plugins and more settings, and can also correct the new O4 Pro gyro with Optical correction.</p>
+    </article>
+    <article>
+      <h3>Can I stabilize several clips at once, in 4K and 10-bit?</h3>
+      <p>Yes. Add several clips, apply the same settings to all of them and export them in one queue. HEVC export keeps the resolution and 10-bit depth of the source. On Windows, 10-bit export depends on the video encoder of the computer. Keel does not apply a LUT, and D-Log M clips have not been tested yet.</p>
+    </article>
+    <article>
+      <h3>What do I need to run Keel on Mac or Windows?</h3>
+      <p>On a Mac you need Apple silicon and macOS 14 or later. On a PC you need 64-bit Windows 10 (version 1903 or later) or Windows 11, a DirectX 11 graphics card and the HEVC Video Extensions from the Microsoft Store. The apps are not notarized or digitally signed, so both systems show a warning at the first launch. The <a href="https://github.com/wideartmedia/Keel#installation">installation steps</a> explain what to click.</p>
+    </article>
+    <article>
+      <h3>Does Keel work offline, without uploading footage?</h3>
+      <p>Yes. All processing happens on your computer. Keel has no account, analytics or telemetry, and it never changes the original files.</p>
+    </article>
+    <article>
+      <h3>Is Keel free and open source?</h3>
+      <p>Keel can be downloaded free of charge. It is not open source: the code can be viewed on GitHub, but all rights are reserved.</p>
+    </article>
+    <article>
+      <h3>Which languages does Keel support?</h3>
+      <p>The interface is available in English, Polish, German and Spanish. You can switch the language in the app at any time.</p>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Links">
+      <a href="https://github.com/wideartmedia/Keel/releases/latest">Download Keel</a>
+      <a href="https://github.com/wideartmedia/Keel">Source code and guide</a>
+      <a href="https://github.com/wideartmedia/Keel/issues">Report a problem</a>
+      <a href="https://github.com/wideartmedia/Keel/blob/main/PRIVACY_POLICY.md">Privacy policy</a>
+      <a href="https://github.com/wideartmedia/Keel/blob/main/LICENSE">License</a>
+    </nav>
+    <p>© 2026 Sebastian Jętczak. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
