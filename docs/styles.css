@@ -71,6 +71,9 @@ section { padding: 3.25rem 0; border-top: 1px solid var(--line); }
 
 figure { margin: 2rem 0 0; }
 figure img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; overflow: hidden; background: #0f0f11; }
+a.video:hover img { opacity: 0.9; }
+a.video:focus-visible { border-radius: 10px; }
 figcaption { margin-top: 0.6rem; color: var(--muted); font-size: 0.95rem; max-width: 42rem; }
 
 .columns { display: grid; margin-top: 1.75rem; gap: 1.75rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }

@@ -8,6 +8,10 @@ Clips from many O4 Pro units made in 2026 look smooth in the goggles but jitter 
 
 **[Download the latest release](https://github.com/wideartmedia/Keel/releases/latest)** for macOS (.dmg) or Windows 10/11 x64 (.exe or .zip) | **[Website and FAQ](https://wideartmedia.github.io/Keel/)**
 
+[![Play the video: DJI O4 Pro footage before and after stabilization in Keel](docs/assets/video-poster.jpg)](https://www.youtube.com/watch?v=jX0iNOf3ZSY)
+
+*[Watch Keel in 30 seconds on YouTube](https://www.youtube.com/watch?v=jX0iNOf3ZSY)*
+
 ![Keel stabilizing a DJI O4 Pro 4K clip, with smoothness, lens correction and horizon lock controls](docs/assets/showcase-ui.png)
 
 ## Features

@@ -88,6 +88,24 @@
    "name": "Sebastian Jętczak"
   },
   {
+   "@type": "VideoObject",
+   "@id": "https://wideartmedia.github.io/Keel/#video",
+   "name": "DJI O4 Pro Stabilization and Gyro Fix for Mac & Windows | Keel",
+   "description": "A 30-second look at Keel: DJI O4 Pro footage before and after stabilization, clip import and live control of smoothness, lens correction and horizon lock.",
+   "thumbnailUrl": "https://wideartmedia.github.io/Keel/assets/video-poster.jpg",
+   "uploadDate": "2026-12-29T04:33:33-08:00",
+   "duration": "PT30S",
+   "embedUrl": "https://www.youtube-nocookie.com/embed/jX0iNOf3ZSY",
+   "url": "https://www.youtube.com/watch?v=jX0iNOf3ZSY",
+   "inLanguage": "en",
+   "about": {
+    "@id": "https://wideartmedia.github.io/Keel/#app"
+   },
+   "author": {
+    "@id": "https://wideartmedia.github.io/Keel/#author"
+   }
+  },
+  {
    "@type": "FAQPage",
    "@id": "https://wideartmedia.github.io/Keel/#faq",
    "url": "https://wideartmedia.github.io/Keel/",
@@ -184,6 +202,7 @@
 <header class="wrap top">
   <a class="brand" href="./"><img src="assets/logo-mark.svg" alt="" width="30" height="30">Keel</a>
   <nav aria-label="Page">
+    <a href="#video">Video</a>
     <a href="#new-gyro">New gyro</a>
     <a href="#features">Features</a>
     <a href="#modes">Supported modes</a>
@@ -204,6 +223,17 @@
     <figure>
       <img src="assets/showcase-ui.png" width="1760" height="1113" fetchpriority="high" alt="Keel window with four DJI O4 Pro clips, a stabilized 4K 4:3 preview and controls for smoothness, lens correction, horizon lock and zoom limit">
       <figcaption>The list shows which gyro version recorded each clip.</figcaption>
+    </figure>
+  </section>
+
+  <section id="video" aria-labelledby="video-title">
+    <h2 id="video-title">Keel in 30 seconds</h2>
+    <p>O4 Pro footage before and after stabilization, clip import and live control of smoothness, lens correction and horizon lock.</p>
+    <figure>
+      <a class="video" href="https://www.youtube.com/watch?v=jX0iNOf3ZSY" data-video="jX0iNOf3ZSY" aria-label="Play the video: Keel in 30 seconds">
+        <img src="assets/video-poster.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Split frame of a DJI O4 Pro clip: tilted original on the left, level and stabilized view of a city and forest on the right">
+      </a>
+      <figcaption>The video plays from YouTube. This page connects to YouTube only after you press play.</figcaption>
     </figure>
   </section>
 
@@ -356,5 +386,19 @@
     <p>© 2026 Sebastian Jętczak. All rights reserved.</p>
   </div>
 </footer>
+<script>
+document.querySelector('.video').addEventListener('click', function (event) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+  event.preventDefault();
+  var player = document.createElement('iframe');
+  player.className = 'video';
+  player.title = 'Keel in 30 seconds';
+  player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  player.referrerPolicy = 'strict-origin-when-cross-origin';
+  player.src = 'https://www.youtube-nocookie.com/embed/' + this.dataset.video + '?autoplay=1&rel=0';
+  this.replaceWith(player);
+  player.focus();
+});
+</script>
 </body>
 </html>

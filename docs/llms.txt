@@ -43,6 +43,7 @@ Gyroflow is open source, supports many cameras and has editor plugins. Since ver
 ## Links
 
 - [Website](https://wideartmedia.github.io/Keel/): overview, supported modes and FAQ
+- [Video](https://www.youtube.com/watch?v=jX0iNOf3ZSY): 30-second overview on YouTube
 - [Download](https://github.com/wideartmedia/Keel/releases/latest): macOS .dmg, Windows installer and .zip
 - [Repository and installation guide](https://github.com/wideartmedia/Keel)
 - [Privacy policy](https://github.com/wideartmedia/Keel/blob/main/PRIVACY_POLICY.md)
