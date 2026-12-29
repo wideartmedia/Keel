@@ -26,6 +26,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="System.Web" />
     <Reference Include="System.Web.Extensions" />
     <Resource Include="Keel.ico" />
     <Resource Include="..\..\docs\assets\app-icon-1024.png" Link="icon.png" />

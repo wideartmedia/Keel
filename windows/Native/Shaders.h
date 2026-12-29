@@ -143,8 +143,9 @@ float3 convert(float3 yuv, float4 scale, float4 m) {
     colorOut[id.xy] = float4(convert(average(id.xy), shrinkRange, shrinkMatrix).bgr, 1);
 }
 
+// Kolejność zgodna z ruchem wskazówek zegara, bo odwrotną Direct3D uznaje za tył i pomija.
 float4 viewVertex(uint id : SV_VertexID) : SV_Position {
-    return float4(id == 1 ? 3 : -1, id == 2 ? 3 : -1, 0, 1);
+    return float4(id == 2 ? 3 : -1, id == 1 ? 3 : -1, 0, 1);
 }
 
 float3 colorAt(float2 p, float footprint) {

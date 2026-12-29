@@ -419,7 +419,7 @@ namespace Keel
         private readonly Session session;
         private readonly PreviewSurface surface;
         private readonly Canvas overlay = new Canvas { IsHitTestVisible = false, ClipToBounds = true };
-        private readonly Border before = Tag(), after = Tag();
+        private readonly Border before = Caption(), after = Caption();
         private readonly Grid stage = new Grid { Background = Brushes.Transparent };
         private readonly QuickSettings quick;
         private readonly DropPrompt prompt;
@@ -469,7 +469,7 @@ namespace Keel
 
         internal void Stop() { surface.Stop(); }
 
-        private static Border Tag()
+        private static Border Caption()
         {
             var text = Ui.Text(12, false, true);
             text.Margin = new Thickness(8, 0, 8, 0);
