@@ -11,6 +11,7 @@ Add-Type @'
 using System; using System.Runtime.InteropServices;
 public static class Screen {
     [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr window, IntPtr canvas, uint flags);
+    [DllImport("user32.dll")] public static extern bool IsWindow(IntPtr window);
     [DllImport("user32.dll")] public static extern IntPtr GetDlgItem(IntPtr window, int id);
     [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr window, uint message, IntPtr first, IntPtr second);
     [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr window, out Box box);
@@ -42,17 +43,6 @@ function Press($Element) {
         return
     }
     throw "Cannot press: $($Element.Current.Name)"
-}
-# Okno modalne zatrzymuje wywołanie do swojego zamknięcia, więc przycisk naciska osobny proces.
-function PressApart([string]$Name) {
-    Start-Job -ArgumentList $process.Id, $Name {
-        param($id, $name)
-        Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
-        $E = [System.Windows.Automation.AutomationElement]
-        $w = $E::FromHandle((Get-Process -Id $id).MainWindowHandle)
-        $b = $w.FindFirst([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition($E::NameProperty, $name)))
-        $b.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
-    }
 }
 # Przycisk może mieć tę samą nazwę co otwierane okno, więc liczy się rodzaj elementu.
 function Dialog {
@@ -164,14 +154,12 @@ try {
     $saved = Get-Content "$data\settings.json" -Raw
     if ($saved -notmatch '"language":"es"') { throw "The language was not saved: $saved" }
 
-    $job = PressApart $texts.es['menu.about']
+    Press (Find $window $texts.es['menu.about'])
     $dialog = Dialog
     Start-Sleep -Milliseconds 800
     Save ([IntPtr]$dialog.Current.NativeWindowHandle) 'es-6-about'
     Find $dialog $texts.es['about.author'] | Out-Null
     $dialog.GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern).Close()
-    Wait-Job $job -Timeout 20 | Out-Null
-    Remove-Job $job -Force
 
     # Eksport tak, jak robi to użytkownik: jakość, systemowe okno folderu, zapis obok oryginału.
     $t = $texts.es
@@ -180,19 +168,19 @@ try {
     if (Test-Path $result) { throw "Already exists: $result" }
     Press (Find $window "4. $($t['stage.export'])")
     Press (Find $window $t['preset.social'])
-    $job = PressApart $t['export.chooseFolder']
+    Press (Find $window $t['export.chooseFolder'])
     $dialog = Dialog
     Find $dialog $t['panel.folder.button'] | Out-Null
     $picker = [IntPtr]$dialog.Current.NativeWindowHandle
     Start-Sleep -Seconds 1
     Save $picker 'es-7-folder'
     # Okno systemowe nie wystawia przycisku testom, więc dostaje polecenie OK. Pomija je, dopóki wczytuje zawartość.
-    for ($i = 0; $i -lt 15 -and $job.State -eq 'Running'; $i++) {
+    for ($i = 0; $i -lt 15 -and [Screen]::IsWindow($picker); $i++) {
         [Screen]::PostMessage($picker, 0x111, [IntPtr]1, [Screen]::GetDlgItem($picker, 1)) | Out-Null
-        Wait-Job $job -Timeout 2 | Out-Null
+        Start-Sleep -Seconds 1
     }
-    if ($job.State -eq 'Running') { throw 'The folder window did not close' }
-    Remove-Job $job -Force
+    if ([Screen]::IsWindow($picker)) { throw 'The folder window did not close' }
+    Find $window (Split-Path $Clip) | Out-Null
     Press (Find $window $t['export.start'])
     Start-Sleep -Seconds 2
     Save $handle 'es-8-exporting'
@@ -218,7 +206,13 @@ try {
     # Treść nieobsłużonego wyjątku zapisuje tylko dziennik systemu.
     Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = '.NET Runtime', 'Application Error'; StartTime = $started } -ErrorAction SilentlyContinue |
         Select-Object -First 2 | ForEach-Object { Write-Host $_.Message }
-    if (-not $process.HasExited) { try { Save $process.MainWindowHandle 'failure' } catch { } ; Stop-Process $process -Force }
+    if (-not $process.HasExited) {
+        try {
+            Save $process.MainWindowHandle 'failure'
+            Save ([IntPtr](Dialog).Current.NativeWindowHandle) 'failure-dialog'
+        } catch { }
+        Stop-Process $process -Force
+    }
     Sheet
     throw
 }
