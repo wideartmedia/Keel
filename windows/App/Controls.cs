@@ -106,7 +106,9 @@ namespace Keel
         /// Podpowiedź i nazwa dla czytnika ekranu.
         internal static void Describe(this FrameworkElement element, string name, bool tip = true)
         {
-            AutomationProperties.SetName(element, name);
+            // W nazwie przycisku z tekstem WPF usuwa pojedynczy znak podkreślenia jako skrót klawiszowy.
+            var button = element as System.Windows.Controls.Primitives.ButtonBase;
+            AutomationProperties.SetName(element, button != null && button.Content is string ? name.Replace("_", "__") : name);
             if (tip) element.ToolTip = name;
         }
     }
