@@ -41,6 +41,27 @@ function Press($Element) {
     }
     throw "Cannot press: $($Element.Current.Name)"
 }
+# Okno modalne zatrzymuje wywołanie do swojego zamknięcia, więc przycisk naciska osobny proces.
+function PressApart([string]$Name) {
+    Start-Job -ArgumentList $process.Id, $Name {
+        param($id, $name)
+        Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+        $E = [System.Windows.Automation.AutomationElement]
+        $w = $E::FromHandle((Get-Process -Id $id).MainWindowHandle)
+        $b = $w.FindFirst([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition($E::NameProperty, $name)))
+        $b.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+    }
+}
+# Przycisk może mieć tę samą nazwę co otwierane okno, więc liczy się rodzaj elementu.
+function Dialog {
+    $kind = New-Object System.Windows.Automation.PropertyCondition($A::ControlTypeProperty, [System.Windows.Automation.ControlType]::Window)
+    for ($i = 0; $i -lt 100; $i++) {
+        Start-Sleep -Milliseconds 200
+        $found = $window.FindFirst($Scope::Descendants, $kind)
+        if ($found) { return $found }
+    }
+    throw 'The dialog did not open'
+}
 function Save([IntPtr]$Window, [string]$Name) {
     $box = New-Object Screen+Box
     [Screen]::GetWindowRect($Window, [ref]$box) | Out-Null
@@ -141,30 +162,37 @@ try {
     $saved = Get-Content "$data\settings.json" -Raw
     if ($saved -notmatch '"language":"es"') { throw "The language was not saved: $saved" }
 
-    # Okno „O programie” jest modalne, więc wywołanie wraca dopiero po jego zamknięciu; przycisk naciska osobny proces.
-    $about = $texts.es['menu.about']
-    $job = Start-Job -ArgumentList $process.Id, $about {
-        param($id, $name)
-        Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
-        $E = [System.Windows.Automation.AutomationElement]
-        $w = $E::FromHandle((Get-Process -Id $id).MainWindowHandle)
-        $b = $w.FindFirst([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition($E::NameProperty, $name)))
-        $b.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
-    }
-    # Przycisk w pasku ma tę samą nazwę co okno, więc liczy się też rodzaj elementu.
-    $kind = New-Object System.Windows.Automation.PropertyCondition($A::ControlTypeProperty, [System.Windows.Automation.ControlType]::Window)
-    $dialog = $null
-    for ($i = 0; $i -lt 100 -and -not $dialog; $i++) {
-        Start-Sleep -Milliseconds 200
-        $dialog = $window.FindFirst($Scope::Descendants, $kind)
-    }
-    if (-not $dialog) { throw 'The About window did not open' }
+    $job = PressApart $texts.es['menu.about']
+    $dialog = Dialog
     Start-Sleep -Milliseconds 800
     Save ([IntPtr]$dialog.Current.NativeWindowHandle) 'es-6-about'
     Find $dialog $texts.es['about.author'] | Out-Null
     $dialog.GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern).Close()
     Wait-Job $job -Timeout 20 | Out-Null
     Remove-Job $job -Force
+
+    # Eksport tak, jak robi to użytkownik: jakość, systemowe okno folderu, zapis obok oryginału.
+    $t = $texts.es
+    $before = (Get-FileHash $Clip).Hash
+    $result = Join-Path (Split-Path $Clip) "$([IO.Path]::GetFileNameWithoutExtension($Clip))_keel.mp4"
+    if (Test-Path $result) { throw "Already exists: $result" }
+    Press (Find $window "4. $($t['stage.export'])")
+    Press (Find $window $t['preset.social'])
+    $job = PressApart $t['export.chooseFolder']
+    $dialog = Dialog
+    Press (Find $dialog $t['panel.folder.button'])
+    Wait-Job $job -Timeout 20 | Out-Null
+    Remove-Job $job -Force
+    Press (Find $window $t['export.start'])
+    Start-Sleep -Seconds 2
+    Save $handle 'es-7-exporting'
+    Find $window $t['export.reveal'] 150 | Out-Null
+    Save $handle 'es-8-exported'
+    if (-not (Test-Path $result)) { throw "No exported file: $result" }
+    'Exported {0:N1} MB' -f ((Get-Item $result).Length / 1MB)
+    if ((Get-Item $result).Length -lt 100KB) { throw 'The exported file is too small' }
+    if ((Get-FileHash $Clip).Hash -ne $before) { throw 'The original clip was changed' }
+    Remove-Item $result
 
     $process.Refresh()
     '{0:N0} MB of memory, {1:N1} s of processor time' -f ($process.WorkingSet64 / 1MB), $process.TotalProcessorTime.TotalSeconds
