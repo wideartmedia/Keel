@@ -67,7 +67,7 @@ scripts/build_dmg.sh
 
 ### Windows
 
-Requires Swift 6.4, Visual Studio 2022 with the C++ tools, the .NET SDK and Inno Setup 6.
+Requires Swift 6.4, Visual Studio 2022 or later with the C++ tools, the .NET SDK and Inno Setup 6.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File windows\build.ps1 -Test

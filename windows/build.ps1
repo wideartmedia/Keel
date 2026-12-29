@@ -3,7 +3,7 @@
 #
 # Usage: powershell -File windows\build.ps1 [-Test] [-SkipInstaller]
 # Builds dist\Keel-<version>-Windows-x64-Setup.exe and dist\Keel-<version>-Windows-x64.zip.
-# Requires Windows x64, Swift 6.4, Visual Studio 2022 with C++, the .NET SDK and Inno Setup 6.
+# Requires Windows x64, Swift 6.4, Visual Studio 2022 or later with C++, the .NET SDK and Inno Setup 6.
 
 param([switch]$Test, [switch]$SkipInstaller)
 $ErrorActionPreference = 'Stop'
@@ -34,9 +34,20 @@ if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
 New-Item $stage -ItemType Directory -Force | Out-Null
 New-Item dist -ItemType Directory -Force | Out-Null
 
-if ($Test) { Invoke-Tool swift @('test', '-c', 'release', '--scratch-path', "$work\swift") }
-Invoke-Tool swift @('build', '-c', 'release', '--product', 'KeelEngine', '--scratch-path', "$work\swift")
-Invoke-Tool dotnet @('build', 'windows\App\Keel.csproj', '-c', 'Release', '-v', 'quiet', '-nologo', "-p:Version=$version", "-p:BaseIntermediateOutputPath=$PWD/$work/obj/", '-o', "$work\app")
+# Interfejs kompiluje się obok silnika, bo nic ich na tym etapie nie łączy.
+$interface = Start-Job -ArgumentList "$PWD", $work, $version {
+    param($root, $work, $version)
+    Set-Location $root
+    & dotnet build windows\App\Keel.csproj -c Release -v quiet -nologo "-p:Version=$version" "-p:BaseIntermediateOutputPath=$root/$work/obj/" -o "$work\app"
+    if ($LASTEXITCODE) { throw 'The interface did not compile' }
+}
+try {
+    if ($Test) { Invoke-Tool swift @('test', '-c', 'release', '--scratch-path', "$work\swift") }
+    Invoke-Tool swift @('build', '-c', 'release', '--product', 'KeelEngine', '--scratch-path', "$work\swift")
+} finally {
+    Receive-Job $interface -Wait -ErrorAction Continue
+}
+if ($interface.State -ne 'Completed') { throw 'The interface did not compile' }
 Copy-Item "$work\app\Keel.exe" $stage
 
 # Obok programu trafiają tylko te biblioteki, z których silnik rzeczywiście korzysta.

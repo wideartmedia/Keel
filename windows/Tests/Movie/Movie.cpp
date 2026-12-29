@@ -3,6 +3,7 @@
 
 #include "KeelTestMovie.h"
 #include <windows.h>
+#include <objbase.h>
 #include <mfapi.h>
 #include <mfidl.h>
 #include <mfreadwrite.h>
