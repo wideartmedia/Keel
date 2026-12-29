@@ -28,7 +28,7 @@ jobs:
       run:
         shell: pwsh
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Media Foundation is not enabled on Windows Server by default.
       - name: Install Swift and Media Foundation
@@ -79,15 +79,15 @@ jobs:
           if (Get-ChildItem HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall | Get-ItemProperty | Where-Object DisplayName -like 'Keel*') { throw 'Machine-wide entry found' }
           'Installation and removal passed'
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: screens
-          path: build/windows/screens
+          path: build/windows/screens.html
+          archive: false
           if-no-files-found: ignore
           retention-days: 5
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: packages
           path: dist/Keel-*-Windows-x64*

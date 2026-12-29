@@ -49,8 +49,15 @@ function Save([IntPtr]$Window, [string]$Name) {
     $canvas = $graphics.GetHdc()
     [Screen]::PrintWindow($Window, $canvas, 2) | Out-Null
     $graphics.ReleaseHdc($canvas)
-    $image.Save("$Output\$Name.png")
+    $image.Save("$Output\$Name.jpg", [System.Drawing.Imaging.ImageFormat]::Jpeg)
     $graphics.Dispose(); $image.Dispose()
+}
+# Wszystkie zrzuty na jednej stronie, do obejrzenia bez rozpakowywania.
+function Sheet {
+    $page = Get-ChildItem $Output -Filter *.jpg | Sort-Object Name | ForEach-Object {
+        '<h2>{0}</h2><img src="data:image/jpeg;base64,{1}">' -f $_.BaseName, [Convert]::ToBase64String([IO.File]::ReadAllBytes($_.FullName))
+    }
+    Set-Content "$Output.html" "<!DOCTYPE html><meta charset=utf-8><title>Keel</title><style>body{background:#888;font:14px sans-serif}img{max-width:100%}</style>$page" -Encoding UTF8
 }
 # Teksty z tych samych plików, z których korzysta program.
 function Texts([string]$Language) {
@@ -144,7 +151,14 @@ try {
         $b = $w.FindFirst([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition($E::NameProperty, $name)))
         $b.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
     }
-    $dialog = Find $window $texts.es['about.title'] 20
+    # Przycisk w pasku ma tę samą nazwę co okno, więc liczy się też rodzaj elementu.
+    $kind = New-Object System.Windows.Automation.PropertyCondition($A::ControlTypeProperty, [System.Windows.Automation.ControlType]::Window)
+    $dialog = $null
+    for ($i = 0; $i -lt 100 -and -not $dialog; $i++) {
+        Start-Sleep -Milliseconds 200
+        $dialog = $window.FindFirst($Scope::Descendants, $kind)
+    }
+    if (-not $dialog) { throw 'The About window did not open' }
     Start-Sleep -Milliseconds 800
     Save ([IntPtr]$dialog.Current.NativeWindowHandle) 'es-6-about'
     Find $dialog $texts.es['about.author'] | Out-Null
@@ -161,10 +175,12 @@ try {
     $rest = Get-ChildItem "$data\Temp" -ErrorAction SilentlyContinue
     if ($rest) { throw "Temporary files were left: $rest" }
     'UI test passed'
+    Sheet
 } catch {
     # Treść nieobsłużonego wyjątku zapisuje tylko dziennik systemu.
     Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = '.NET Runtime', 'Application Error'; StartTime = $started } -ErrorAction SilentlyContinue |
         Select-Object -First 2 | ForEach-Object { Write-Host $_.Message }
-    if (-not $process.HasExited) { Save $process.MainWindowHandle 'failure'; Stop-Process $process -Force }
+    if (-not $process.HasExited) { try { Save $process.MainWindowHandle 'failure' } catch { } ; Stop-Process $process -Force }
+    Sheet
     throw
 }
