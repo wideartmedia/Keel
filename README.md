@@ -33,8 +33,8 @@ Clips from many O4 Pro units made in 2026 look smooth in the goggles but jitter 
 
 | Camera | Recording mode | Status |
 | --- | --- | --- |
-| O4 Pro | 4K 4:3, 50 and 60 fps, 10-bit HEVC | Tested on macOS with clips from both gyro versions |
-| O4 Pro | Other 4K 4:3 frame rates, 4K 16:9 up to 120 fps, 2.7K, 1080p, D-Log M | Supported in code, not tested with real footage yet |
+| O4 Pro | 4K 4:3, 50 and 60 fps, 10-bit HEVC, including D-Log M | Tested on macOS with clips from both gyro versions |
+| O4 Pro | Other 4K 4:3 frame rates, 4K 16:9 up to 120 fps, 2.7K, 1080p | Supported in code, not tested with real footage yet |
 | O4 (Lite) | 4K up to 60 fps, 1080p up to 120 fps | Supported in code, not tested with real footage yet |
 
 Record with RockSteady off and the field of view set to Wide, otherwise the camera does not save gyro data. Clips without gyro data can be stabilized from the image alone.

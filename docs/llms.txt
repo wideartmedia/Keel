@@ -31,8 +31,8 @@ Many O4 Pro units produced in 2026 use a different gyro chip, marked 1469D (ICM-
 
 ## Test status
 
-- Tested on macOS: O4 Pro, 4K 4:3, 50 and 60 fps, 10-bit HEVC, clips from both gyro versions
-- Supported in code but not tested with real footage: O4 Lite, 16:9, 4K/120, 2.7K, 1080p, D-Log M
+- Tested on macOS: O4 Pro, 4K 4:3, 50 and 60 fps, 10-bit HEVC, including D-Log M, clips from both gyro versions
+- Supported in code but not tested with real footage: O4 Lite, 16:9, 4K/120, 2.7K, 1080p
 - Windows: tested automatically with a generated clip, not yet with O4 recordings on a computer with a graphics card
 - The macOS app is not notarized and the Windows files are not digitally signed
 
